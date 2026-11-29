@@ -77,14 +77,19 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
 
     // In the Services tab there is no bar to add; the shell owns the chrome.
     if (category == null) {
-      return body;
+      return Column(
+        children: [
+          const _ServiceListHeader(),
+          Expanded(child: body),
+        ],
+      );
     }
 
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: AppTheme.washbinYellow,
+        foregroundColor: AppTheme.ink,
         title: Text(
           category.name,
           style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -109,6 +114,45 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
   }
 }
 
+class _ServiceListHeader extends StatelessWidget {
+  const _ServiceListHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+      decoration: const BoxDecoration(
+        color: AppTheme.washbinYellow,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'All services',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 27,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.7,
+            ),
+          ),
+          SizedBox(height: 5),
+          Text(
+            'Pick what your home needs today.',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ServiceList extends StatelessWidget {
   const _ServiceList({required this.services});
 
@@ -117,7 +161,7 @@ class _ServiceList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: services.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),

@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return [
       SliverToBoxAdapter(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
           child: ActiveBookingCard(
             booking: active.booking,
             serviceName: active.serviceName,
@@ -219,22 +219,22 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return [
       if (catalogue.categories.isNotEmpty) ...[
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        const SliverToBoxAdapter(child: SizedBox(height: 20)),
         const SliverToBoxAdapter(
           child: SectionHeading(title: 'What do you need?'),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: 14)),
+        const SliverToBoxAdapter(child: SizedBox(height: 10)),
         _CategoryGrid(categories: catalogue.categories),
       ],
       if (catalogue.popularServices.isNotEmpty) ...[
-        const SliverToBoxAdapter(child: SizedBox(height: 28)),
+        const SliverToBoxAdapter(child: SizedBox(height: 21)),
         const SliverToBoxAdapter(
           child: SectionHeading(title: 'Popular services'),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: 14)),
+        const SliverToBoxAdapter(child: SizedBox(height: 11)),
         _PopularServices(services: catalogue.popularServices),
       ],
-      const SliverToBoxAdapter(child: SizedBox(height: 28)),
+      const SliverToBoxAdapter(child: SizedBox(height: 34)),
     ];
   }
 }
@@ -259,10 +259,10 @@ class _CategoryGrid extends StatelessWidget {
       sliver: SliverGrid.builder(
         itemCount: categories.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.15,
+          crossAxisCount: 3,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 0.8,
         ),
         itemBuilder: (context, index) {
           final category = categories[index];
@@ -312,57 +312,153 @@ class _HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
       decoration: const BoxDecoration(
-        color: AppTheme.red,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(8)),
+        color: AppTheme.washbinYellow,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const WashbinLogo(size: 50, showShadow: false),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Washbin',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0,
-                  ),
+          Row(
+            children: [
+              const WashbinLogo(size: 40, showShadow: false),
+              const SizedBox(width: 11),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'WASHBIN',
+                      style: TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.location_on_rounded,
+                          color: AppTheme.ink,
+                          size: 13,
+                        ),
+                        SizedBox(width: 3),
+                        Flexible(
+                          child: Text(
+                            'Services at your doorstep',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppTheme.ink,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  name.isEmpty ? 'Welcome' : 'Hi, $name',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.78),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+              ),
+              ListenableBuilder(
+                listenable: AppServicesScope.of(context).push,
+                builder: (context, _) {
+                  return UnreadBadge(
+                    count: AppServicesScope.of(context).push.unreadCount,
+                    child: IconButton(
+                      onPressed: onNotifications,
+                      icon: const Icon(Icons.notifications_none_rounded),
+                      color: AppTheme.ink,
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.white.withValues(alpha: 0.72),
+                        minimumSize: const Size(40, 40),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            name.isEmpty ? 'Welcome' : 'Hi, $name',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AppTheme.ink,
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
             ),
           ),
-          ListenableBuilder(
-            listenable: AppServicesScope.of(context).push,
-            builder: (context, _) {
-              return UnreadBadge(
-                count: AppServicesScope.of(context).push.unreadCount,
-                child: IconButton.filledTonal(
-                  onPressed: onNotifications,
-                  icon: const Icon(Icons.notifications_none_rounded),
-                  color: Colors.white,
-                  style: IconButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.16),
-                  ),
+          const SizedBox(height: 3),
+          const Text(
+            'Home care, zero hassle.',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 28,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.8,
+              height: 1.03,
+            ),
+          ),
+          const SizedBox(height: 13),
+          const Row(
+            children: [
+              Expanded(
+                child: _PromisePill(
+                  icon: Icons.verified_user_rounded,
+                  label: 'Verified pros',
                 ),
-              );
-            },
+              ),
+              SizedBox(width: 9),
+              Expanded(
+                child: _PromisePill(
+                  icon: Icons.bolt_rounded,
+                  label: 'Quick booking',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PromisePill extends StatelessWidget {
+  const _PromisePill({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 36,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.76),
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 17, color: AppTheme.ink),
+          const SizedBox(width: 7),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppTheme.ink,
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
           ),
         ],
       ),

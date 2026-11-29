@@ -88,61 +88,88 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final customer = SessionScope.of(context).customer;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 32),
       children: [
-        Row(
-          children: [
-            CircleAvatar(
-              radius: 30,
-              backgroundColor: AppTheme.red.withValues(alpha: 0.12),
-              child: const Icon(
-                Icons.person_rounded,
-                color: AppTheme.red,
-                size: 30,
+        const Text(
+          'Profile',
+          style: TextStyle(
+            color: AppTheme.ink,
+            fontSize: 27,
+            fontWeight: FontWeight.w900,
+            letterSpacing: -0.7,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: AppTheme.washbinYellow,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Row(
+            children: [
+              const CircleAvatar(
+                radius: 31,
+                backgroundColor: Colors.white,
+                child: Icon(
+                  Icons.person_rounded,
+                  color: AppTheme.ink,
+                  size: 31,
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    customer?.name ?? 'Your account',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppTheme.ink,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    customer == null ? '' : formatForDisplay(customer.phone),
-                    style: const TextStyle(
-                      color: AppTheme.muted,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (customer?.email != null) ...[
-                    const SizedBox(height: 2),
+              const SizedBox(width: 15),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      customer!.email!,
+                      customer?.name ?? 'Your account',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: AppTheme.muted,
-                        fontWeight: FontWeight.w600,
+                        color: AppTheme.ink,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.2,
                       ),
                     ),
+                    const SizedBox(height: 4),
+                    Text(
+                      customer == null ? '' : formatForDisplay(customer.phone),
+                      style: const TextStyle(
+                        color: AppTheme.ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (customer?.email != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        customer!.email!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppTheme.ink.withValues(alpha: 0.72),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-          ],
+              const Icon(Icons.chevron_right_rounded, color: AppTheme.ink),
+            ],
+          ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 22),
+        const Text(
+          'Your account',
+          style: TextStyle(
+            color: AppTheme.ink,
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 10),
         _ProfileAction(
           icon: Icons.location_on_outlined,
           title: 'Saved addresses',
@@ -168,11 +195,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           icon: const Icon(Icons.logout_rounded),
           label: Text(_isSigningOut ? 'Signing out...' : 'Sign out'),
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppTheme.red,
+            foregroundColor: Theme.of(context).colorScheme.error,
             minimumSize: const Size.fromHeight(52),
             side: const BorderSide(color: AppTheme.line),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(14),
             ),
             textStyle: const TextStyle(
               fontSize: 15,
@@ -202,19 +229,27 @@ class _ProfileAction extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
           ),
           child: Row(
             children: [
-              Icon(icon, color: AppTheme.red),
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppTheme.softYellow,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(icon, color: AppTheme.ink, size: 21),
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

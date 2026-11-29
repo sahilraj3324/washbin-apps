@@ -168,7 +168,7 @@ class BookingsScreenState extends State<BookingsScreen>
   @override
   Widget build(BuildContext context) {
     if (!_requested) {
-      return const SizedBox.shrink();
+      return const _BookingsHeader();
     }
     final controller = _view!;
 
@@ -179,6 +179,7 @@ class BookingsScreenState extends State<BookingsScreen>
 
         return Column(
           children: [
+            const _BookingsHeader(),
             if (view != null && !view.isEmpty) _Tabs(tabs: _tabs, view: view),
             Expanded(
               child: RefreshIndicator(
@@ -220,6 +221,45 @@ class BookingsScreenState extends State<BookingsScreen>
   }
 }
 
+class _BookingsHeader extends StatelessWidget {
+  const _BookingsHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+      decoration: const BoxDecoration(
+        color: AppTheme.washbinYellow,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Your bookings',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 27,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.7,
+            ),
+          ),
+          SizedBox(height: 5),
+          Text(
+            'Everything scheduled, active, and completed.',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Tabs extends StatelessWidget {
   const _Tabs({required this.tabs, required this.view});
 
@@ -229,33 +269,43 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
-      child: TabBar(
-        controller: tabs,
-        isScrollable: true,
-        tabAlignment: TabAlignment.start,
-        labelColor: AppTheme.red,
-        unselectedLabelColor: AppTheme.muted,
-        indicatorColor: AppTheme.red,
-        labelStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 0,
+      color: AppTheme.canvas,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        child: TabBar(
+          controller: tabs,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          dividerColor: Colors.transparent,
+          labelColor: AppTheme.ink,
+          unselectedLabelColor: AppTheme.muted,
+          indicator: BoxDecoration(
+            color: AppTheme.softYellow,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          indicatorSize: TabBarIndicatorSize.tab,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+          labelStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 0,
+          ),
+          unselectedLabelStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+          tabs: [
+            for (final bucket in BookingBucket.values)
+              Tab(
+                height: 40,
+                // The count is worth showing: it is how a customer sees at a
+                // glance that the tab they want is not the one they are on.
+                text: view.countIn(bucket) == 0
+                    ? bucket.label
+                    : '${bucket.label} (${view.countIn(bucket)})',
+              ),
+          ],
         ),
-        unselectedLabelStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-        ),
-        tabs: [
-          for (final bucket in BookingBucket.values)
-            Tab(
-              // The count is worth showing: it is how a customer sees at a
-              // glance that the tab they want is not the one they are on.
-              text: view.countIn(bucket) == 0
-                  ? bucket.label
-                  : '${bucket.label} (${view.countIn(bucket)})',
-            ),
-        ],
       ),
     );
   }

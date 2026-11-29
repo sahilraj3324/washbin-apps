@@ -38,14 +38,14 @@ class BookingCard extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
           ),
           child: Column(
@@ -155,7 +155,7 @@ class BookingCard extends StatelessWidget {
                         foregroundColor: AppTheme.red,
                         side: const BorderSide(color: AppTheme.line),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       ),

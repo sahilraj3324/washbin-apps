@@ -13,12 +13,12 @@ class WashbinLogo extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        color: AppTheme.ink,
+        borderRadius: BorderRadius.circular(size * 0.28),
         boxShadow: showShadow
             ? [
                 BoxShadow(
-                  color: AppTheme.darkRed.withValues(alpha: 0.22),
+                  color: AppTheme.ink.withValues(alpha: 0.18),
                   blurRadius: 24,
                   offset: const Offset(0, 14),
                 ),
@@ -32,14 +32,14 @@ class WashbinLogo extends StatelessWidget {
             width: size * 0.64,
             height: size * 0.64,
             decoration: BoxDecoration(
-              color: AppTheme.red.withValues(alpha: 0.1),
+              color: AppTheme.washbinYellow,
               shape: BoxShape.circle,
             ),
           ),
           Icon(
             Icons.cleaning_services_rounded,
             size: size * 0.54,
-            color: AppTheme.red,
+            color: AppTheme.ink,
           ),
           Positioned(
             right: size * 0.15,
@@ -48,14 +48,14 @@ class WashbinLogo extends StatelessWidget {
               width: size * 0.26,
               height: size * 0.26,
               decoration: BoxDecoration(
-                color: const Color(0xFFFFB13B),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white, width: 2),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(size * 0.09),
+                border: Border.all(color: AppTheme.ink, width: 2),
               ),
               child: Icon(
                 Icons.home_rounded,
                 size: size * 0.15,
-                color: Colors.white,
+                color: AppTheme.ink,
               ),
             ),
           ),

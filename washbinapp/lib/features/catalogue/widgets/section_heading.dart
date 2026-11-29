@@ -19,9 +19,9 @@ class SectionHeading extends StatelessWidget {
               title,
               style: const TextStyle(
                 color: AppTheme.ink,
-                fontSize: 19,
+                fontSize: 21,
                 fontWeight: FontWeight.w900,
-                letterSpacing: 0,
+                letterSpacing: -0.35,
               ),
             ),
           ),

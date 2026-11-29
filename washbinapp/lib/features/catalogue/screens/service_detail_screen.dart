@@ -71,9 +71,10 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
               slivers: [
                 SliverAppBar(
                   pinned: true,
-                  expandedHeight: 240,
-                  backgroundColor: AppTheme.red,
-                  foregroundColor: Colors.white,
+                  expandedHeight: 260,
+                  backgroundColor: AppTheme.washbinYellow,
+                  foregroundColor: AppTheme.ink,
+                  surfaceTintColor: Colors.transparent,
                   flexibleSpace: FlexibleSpaceBar(
                     background: RemoteImage(
                       url: service.imageUrl ?? service.iconUrl,
@@ -114,7 +115,7 @@ class _Details extends StatelessWidget {
     final note = service.pricingNote;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -143,7 +144,7 @@ class _Details extends StatelessWidget {
               Text(
                 service.priceLabel,
                 style: const TextStyle(
-                  color: AppTheme.red,
+                  color: AppTheme.accentInk,
                   fontSize: 24,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0,
@@ -184,23 +185,85 @@ class _Details extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 24),
-          const Text(
-            'About this service',
-            style: TextStyle(
-              color: AppTheme.ink,
-              fontSize: 17,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0,
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppTheme.line),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'About this service',
+                  style: TextStyle(
+                    color: AppTheme.ink,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  service.description,
+                  style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _TrustChip(
+                      icon: Icons.verified_user_rounded,
+                      label: 'Verified professional',
+                    ),
+                    _TrustChip(
+                      icon: Icons.payments_outlined,
+                      label: 'Clear pricing',
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
+
+class _TrustChip extends StatelessWidget {
+  const _TrustChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: AppTheme.paleYellow,
+        borderRadius: BorderRadius.circular(99),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: AppTheme.accentInk),
+          const SizedBox(width: 5),
           Text(
-            service.description,
+            label,
             style: const TextStyle(
-              color: AppTheme.muted,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              height: 1.5,
+              color: AppTheme.ink,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
             ),
           ),
         ],
@@ -218,7 +281,7 @@ class _UnavailableBanner extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.red.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppTheme.red.withValues(alpha: 0.25)),
       ),
       child: const Row(
@@ -255,6 +318,13 @@ class _ContinueBar extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: AppTheme.line)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x10000000),
+            blurRadius: 20,
+            offset: Offset(0, -6),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,

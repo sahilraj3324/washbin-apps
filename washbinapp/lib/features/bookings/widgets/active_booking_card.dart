@@ -27,15 +27,16 @@ class ActiveBookingCard extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onView,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppTheme.red, width: 1.4),
+            color: AppTheme.paleYellow,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppTheme.washbinYellow, width: 1.4),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,20 +47,20 @@ class ActiveBookingCard extends StatelessWidget {
                     width: 38,
                     height: 38,
                     decoration: BoxDecoration(
-                      color: AppTheme.red.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppTheme.washbinYellow,
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: status == BookingStatus.searchingPartner
                         ? const Padding(
                             padding: EdgeInsets.all(10),
                             child: CircularProgressIndicator(
                               strokeWidth: 2.2,
-                              color: AppTheme.red,
+                              color: AppTheme.ink,
                             ),
                           )
                         : const Icon(
                             Icons.receipt_long_rounded,
-                            color: AppTheme.red,
+                            color: AppTheme.ink,
                             size: 20,
                           ),
                   ),
@@ -119,9 +120,10 @@ class ActiveBookingCard extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(0, 38),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      backgroundColor: AppTheme.red,
+                      backgroundColor: AppTheme.ink,
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(11),
                       ),
                       textStyle: const TextStyle(
                         fontSize: 13,

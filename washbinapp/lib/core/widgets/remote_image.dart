@@ -14,7 +14,7 @@ class RemoteImage extends StatelessWidget {
     required this.fallbackIcon,
     this.height,
     this.width,
-    this.borderRadius = 8,
+    this.borderRadius = 14,
     this.fit = BoxFit.cover,
     this.iconSize = 28,
   });
@@ -55,11 +55,11 @@ class RemoteImage extends StatelessWidget {
     return ColoredBox(
       color: shimmer
           ? AppTheme.line.withValues(alpha: 0.5)
-          : AppTheme.red.withValues(alpha: 0.08),
+          : AppTheme.softYellow,
       child: Center(
         child: Icon(
           fallbackIcon,
-          color: shimmer ? AppTheme.muted : AppTheme.red,
+          color: shimmer ? AppTheme.muted : AppTheme.accentInk,
           size: iconSize,
         ),
       ),

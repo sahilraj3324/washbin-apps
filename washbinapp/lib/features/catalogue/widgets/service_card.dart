@@ -16,15 +16,22 @@ class ServiceCard extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(11),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.ink.withValues(alpha: 0.035),
+                blurRadius: 20,
+                offset: const Offset(0, 7),
+              ),
+            ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,10 +39,12 @@ class ServiceCard extends StatelessWidget {
               RemoteImage(
                 url: service.imageUrl ?? service.iconUrl,
                 fallbackIcon: Icons.cleaning_services_rounded,
-                width: 76,
-                height: 76,
+                width: 92,
+                height: 96,
+                borderRadius: 14,
+                iconSize: 32,
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,10 +57,10 @@ class ServiceCard extends StatelessWidget {
                         color: AppTheme.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 0,
+                        letterSpacing: -0.15,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       service.description,
                       maxLines: 2,
@@ -63,41 +72,57 @@ class ServiceCard extends StatelessWidget {
                         height: 1.3,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 9),
                     Row(
                       children: [
                         Text(
                           service.priceLabel,
                           style: const TextStyle(
-                            color: AppTheme.red,
-                            fontSize: 16,
+                            color: AppTheme.accentInk,
+                            fontSize: 15,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0,
                           ),
                         ),
                         if (duration != null) ...[
-                          const SizedBox(width: 10),
-                          const Icon(
-                            Icons.schedule_rounded,
-                            size: 13,
-                            color: AppTheme.muted,
-                          ),
-                          const SizedBox(width: 3),
-                          // Flexible so a long duration truncates rather than
-                          // overflowing the card it sits in.
+                          const SizedBox(width: 8),
                           Flexible(
-                            child: Text(
-                              duration,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppTheme.muted,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTheme.paleYellow,
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: Text(
+                                duration,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: AppTheme.ink,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ),
                         ],
+                        const SizedBox(width: 6),
+                        Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            color: AppTheme.washbinYellow,
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: const Icon(
+                            Icons.arrow_forward_rounded,
+                            color: AppTheme.ink,
+                            size: 16,
+                          ),
+                        ),
                       ],
                     ),
                   ],

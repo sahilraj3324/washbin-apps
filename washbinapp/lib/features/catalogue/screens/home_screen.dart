@@ -19,7 +19,6 @@ import 'package:washbinapp/features/catalogue/widgets/section_heading.dart';
 import 'package:washbinapp/features/bookings/domain/booking.dart';
 import 'package:washbinapp/features/bookings/widgets/active_booking_card.dart';
 import 'package:washbinapp/features/catalogue/widgets/service_card.dart';
-import 'package:washbinapp/features/common/widgets/washbin_logo.dart';
 import 'package:washbinapp/features/notifications/widgets/unread_badge.dart';
 
 /// The Home tab: who you are, what you can book, and a shortcut to the
@@ -262,7 +261,7 @@ class _CategoryGrid extends StatelessWidget {
           crossAxisCount: 3,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 0.8,
+          childAspectRatio: 0.9,
         ),
         itemBuilder: (context, index) {
           final category = categories[index];
@@ -311,116 +310,133 @@ class _HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
-      decoration: const BoxDecoration(
-        color: AppTheme.washbinYellow,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return SizedBox(
+      height: 300,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          Row(
-            children: [
-              const WashbinLogo(size: 40, showShadow: false),
-              const SizedBox(width: 11),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'WASHBIN',
-                      style: TextStyle(
+          Image.asset(
+            'assets/images/washbin_home_hero.png',
+            fit: BoxFit.cover,
+            alignment: const Alignment(0.1, 0.45),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xA6000000),
+                  Color(0x19000000),
+                  Color(0xB8000000),
+                ],
+                stops: [0, 0.52, 1],
+              ),
+            ),
+          ),
+          Positioned(
+            left: 20,
+            right: 20,
+            top: 17,
+            child: Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.home_rounded,
+                    color: Colors.white,
+                    size: 21,
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name.isEmpty ? 'Welcome' : 'Hi, $name',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        'Services at your doorstep',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.82),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ListenableBuilder(
+                  listenable: AppServicesScope.of(context).push,
+                  builder: (context, _) {
+                    return UnreadBadge(
+                      count: AppServicesScope.of(context).push.unreadCount,
+                      child: IconButton(
+                        onPressed: onNotifications,
+                        icon: const Icon(Icons.notifications_none_rounded),
                         color: AppTheme.ink,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.8,
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          minimumSize: const Size(42, 42),
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 2),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.location_on_rounded,
-                          color: AppTheme.ink,
-                          size: 13,
-                        ),
-                        SizedBox(width: 3),
-                        Flexible(
-                          child: Text(
-                            'Services at your doorstep',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppTheme.ink,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                    );
+                  },
                 ),
-              ),
-              ListenableBuilder(
-                listenable: AppServicesScope.of(context).push,
-                builder: (context, _) {
-                  return UnreadBadge(
-                    count: AppServicesScope.of(context).push.unreadCount,
-                    child: IconButton(
-                      onPressed: onNotifications,
-                      icon: const Icon(Icons.notifications_none_rounded),
-                      color: AppTheme.ink,
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.white.withValues(alpha: 0.72),
-                        minimumSize: const Size(40, 40),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            name.isEmpty ? 'Welcome' : 'Hi, $name',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppTheme.ink,
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
+              ],
             ),
           ),
-          const SizedBox(height: 3),
-          const Text(
-            'Home care, zero hassle.',
-            style: TextStyle(
-              color: AppTheme.ink,
-              fontSize: 28,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -0.8,
-              height: 1.03,
+          const Positioned(
+            left: 24,
+            right: 24,
+            bottom: 54,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _HeroLabel(),
+                SizedBox(height: 10),
+                Text(
+                  'One expert for\nevery home task',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 29,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.8,
+                    height: 1.06,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 13),
-          const Row(
-            children: [
-              Expanded(
-                child: _PromisePill(
-                  icon: Icons.verified_user_rounded,
-                  label: 'Verified pros',
+          const Align(
+            alignment: Alignment.bottomCenter,
+            child: SizedBox(
+              height: 22,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppTheme.canvas,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 ),
               ),
-              SizedBox(width: 9),
-              Expanded(
-                child: _PromisePill(
-                  icon: Icons.bolt_rounded,
-                  label: 'Quick booking',
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
@@ -428,36 +444,29 @@ class _HomeHeader extends StatelessWidget {
   }
 }
 
-class _PromisePill extends StatelessWidget {
-  const _PromisePill({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
+class _HeroLabel extends StatelessWidget {
+  const _HeroLabel();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 36,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.76),
-        borderRadius: BorderRadius.circular(13),
+        color: AppTheme.washbinYellow,
+        borderRadius: BorderRadius.circular(99),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 17, color: AppTheme.ink),
-          const SizedBox(width: 7),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppTheme.ink,
-                fontSize: 12,
-                fontWeight: FontWeight.w900,
-              ),
+          Icon(Icons.verified_rounded, size: 15, color: AppTheme.ink),
+          SizedBox(width: 6),
+          Text(
+            'VERIFIED HOME CARE',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 10,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.35,
             ),
           ),
         ],

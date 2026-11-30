@@ -46,7 +46,7 @@ class AppTheme {
       useMaterial3: true,
       scaffoldBackgroundColor: canvas,
       colorScheme: scheme,
-      fontFamily: 'Roboto',
+      fontFamily: 'Manrope',
       dividerColor: line,
       splashColor: washbinYellow.withValues(alpha: 0.12),
       highlightColor: washbinYellow.withValues(alpha: 0.06),
@@ -127,19 +127,19 @@ class AppTheme {
         elevation: 0,
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: softYellow,
+        indicatorColor: ink,
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
-            color: states.contains(WidgetState.selected) ? ink : muted,
+            color: states.contains(WidgetState.selected) ? Colors.white : ink,
             size: 24,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
-            color: states.contains(WidgetState.selected) ? ink : muted,
+            color: states.contains(WidgetState.selected) ? Colors.white : ink,
             fontSize: 11,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w900

@@ -121,8 +121,8 @@ class _AddressBookScreenState extends State<AddressBookScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: const Text(
           'Saved addresses',
           style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -177,8 +177,8 @@ class _AddressBookScreenState extends State<AddressBookScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _add,
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: AppTheme.washbinYellow,
+        foregroundColor: AppTheme.ink,
         icon: const Icon(Icons.add_rounded),
         label: const Text(
           'Add address',

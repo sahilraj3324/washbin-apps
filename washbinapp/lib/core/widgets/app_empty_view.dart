@@ -30,10 +30,10 @@ class AppEmptyView extends StatelessWidget {
               width: 66,
               height: 66,
               decoration: BoxDecoration(
-                color: AppTheme.line.withValues(alpha: 0.6),
-                borderRadius: BorderRadius.circular(8),
+                color: AppTheme.softYellow,
+                shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: AppTheme.muted, size: 30),
+              child: Icon(icon, color: AppTheme.accentInk, size: 30),
             ),
             const SizedBox(height: 18),
             Text(

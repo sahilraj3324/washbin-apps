@@ -183,7 +183,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                     : () {
                         setState(() => _hasReferralCode = !_hasReferralCode);
                       },
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(18),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(

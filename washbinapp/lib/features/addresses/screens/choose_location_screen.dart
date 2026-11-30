@@ -229,8 +229,8 @@ class _ChooseLocationScreenState extends State<ChooseLocationScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: const Text(
           'Choose location',
           style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -327,7 +327,7 @@ class _ChooseLocationScreenState extends State<ChooseLocationScreen> {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
           ),
           child: const Text(
@@ -376,7 +376,7 @@ class _ServiceLine extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.line),
       ),
       child: Row(
@@ -439,82 +439,114 @@ class _CurrentLocationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      color: const Color(0xFFF1F2EF),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(20),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          height: 184,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: isSelected ? AppTheme.red : AppTheme.line,
+              color: isSelected ? AppTheme.washbinYellow : AppTheme.line,
               width: isSelected ? 1.6 : 1,
             ),
           ),
-          child: Row(
+          child: Stack(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppTheme.red.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(
-                  Icons.my_location_rounded,
-                  color: AppTheme.red,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 14),
-              const Expanded(
+              Center(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'Use my current location',
-                      style: TextStyle(
-                        color: AppTheme.ink,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppTheme.washbinYellow,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Text(
+                        'Tap to detect your exact location',
+                        style: TextStyle(
+                          color: AppTheme.ink,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
-                    SizedBox(height: 2),
-                    Text(
-                      'We will ask for location permission',
-                      style: TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                    const SizedBox(height: 10),
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: const BoxDecoration(
+                        color: AppTheme.softYellow,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.location_pin,
+                        color: AppTheme.accentInk,
+                        size: 31,
                       ),
                     ),
                   ],
                 ),
               ),
-              if (isBusy)
-                const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: AppTheme.red,
+              Positioned(
+                right: 12,
+                bottom: 12,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
                   ),
-                )
-              else if (isSelected)
-                const Icon(
-                  Icons.check_circle_rounded,
-                  color: AppTheme.red,
-                  size: 22,
-                )
-              else if (isRejected)
-                const Icon(
-                  Icons.block_rounded,
-                  color: AppTheme.muted,
-                  size: 20,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppTheme.ink.withValues(alpha: 0.08),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (isBusy)
+                        const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        Icon(
+                          isSelected
+                              ? Icons.check_circle_rounded
+                              : isRejected
+                              ? Icons.block_rounded
+                              : Icons.my_location_rounded,
+                          color: isRejected
+                              ? AppTheme.muted
+                              : AppTheme.accentInk,
+                          size: 18,
+                        ),
+                      const SizedBox(width: 7),
+                      const Text(
+                        'Use my current location',
+                        style: TextStyle(
+                          color: AppTheme.ink,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+              ),
             ],
           ),
         ),
@@ -534,7 +566,7 @@ class _NoticeBanner extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.red.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppTheme.red.withValues(alpha: 0.25)),
       ),
       child: Row(
@@ -603,6 +635,13 @@ class _ContinueBar extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: AppTheme.line)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x10000000),
+            blurRadius: 20,
+            offset: Offset(0, -6),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,

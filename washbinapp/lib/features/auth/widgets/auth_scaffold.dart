@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:washbinapp/core/theme/app_theme.dart';
-import 'package:washbinapp/features/common/widgets/washbin_logo.dart';
 
-/// The shared navy-hero frame every step of the OTP flow sits in, so moving
-/// from number to code to name reads as one screen changing its copy.
+/// The shared, quiet frame for phone verification and account setup.
+///
+/// It deliberately mirrors the reference flow: white space, a centred brand,
+/// one soft icon, strong rounded type, and no competing decorative chrome.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -25,50 +26,61 @@ class AuthScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.deepNavy,
+      backgroundColor: Colors.white,
       body: SafeArea(
-        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= 720;
             return Center(
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: isWide ? 520 : double.infinity,
-                ),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: isWide ? 340 : 360,
-                      child: _AuthHero(
-                        title: title,
-                        subtitle: subtitle,
-                        onBack: onBack,
-                        showSkip: showSkip,
-                        onSkip: onSkip,
-                      ),
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight - 38,
                     ),
-                    Expanded(
-                      child: Container(
-                        width: double.infinity,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(34),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _TopBar(
+                          onBack: onBack,
+                          showSkip: showSkip,
+                          onSkip: onSkip,
+                        ),
+                        const SizedBox(height: 52),
+                        _StepIcon(title: title),
+                        const SizedBox(height: 28),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 180),
+                          child: Text(
+                            title,
+                            key: ValueKey(title),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: AppTheme.ink,
+                              fontSize: 30,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.9,
+                              height: 1.12,
+                            ),
                           ),
                         ),
-                        child: SingleChildScrollView(
-                          padding: EdgeInsets.fromLTRB(
-                            isWide ? 36 : 36,
-                            34,
-                            isWide ? 36 : 22,
-                            32,
+                        const SizedBox(height: 10),
+                        Text(
+                          subtitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppTheme.muted,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            height: 1.45,
                           ),
-                          child: child,
                         ),
-                      ),
+                        const SizedBox(height: 36),
+                        child,
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             );
@@ -79,222 +91,83 @@ class AuthScaffold extends StatelessWidget {
   }
 }
 
-class _AuthHero extends StatelessWidget {
-  const _AuthHero({
-    required this.title,
-    required this.subtitle,
+class _TopBar extends StatelessWidget {
+  const _TopBar({
     required this.onBack,
     required this.showSkip,
     required this.onSkip,
   });
 
-  final String title;
-  final String subtitle;
   final VoidCallback? onBack;
   final bool showSkip;
   final VoidCallback? onSkip;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: AppTheme.deepNavy,
+    return SizedBox(
+      height: 48,
       child: Stack(
+        alignment: Alignment.center,
         children: [
-          Positioned.fill(child: CustomPaint(painter: _LaundryHeroPainter())),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(28, 24, 22, 26),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    if (onBack != null) ...[
-                      _HeroIconButton(
-                        icon: Icons.arrow_back_rounded,
-                        onPressed: onBack!,
-                        tooltip: 'Back',
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                    Flexible(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            children: [
-                              const WashbinLogo(size: 44, showShadow: false),
-                              const SizedBox(width: 12),
-                              const Text(
-                                'WashBin',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0,
-                                ),
-                              ),
-                              Text(
-                                '.',
-                                style: TextStyle(
-                                  color: AppTheme.washbinYellow,
-                                  fontSize: 34,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (showSkip)
-                      TextButton.icon(
-                        onPressed: onSkip,
-                        iconAlignment: IconAlignment.end,
-                        icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                        label: const Text('Skip login'),
-                        style: TextButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          textStyle: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                const Spacer(),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
-                  child: Text(
-                    title,
-                    key: ValueKey(title),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0,
-                      height: 1.16,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  width: 38,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: AppTheme.washbinYellow,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: 260,
-                  child: Text(
-                    subtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.82),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      height: 1.35,
-                    ),
-                  ),
-                ),
-              ],
+          const Text(
+            'Washbin',
+            style: TextStyle(
+              color: AppTheme.accentInk,
+              fontSize: 23,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.7,
             ),
           ),
+          if (onBack != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                onPressed: onBack,
+                icon: const Icon(Icons.arrow_back_rounded),
+                color: AppTheme.ink,
+                style: IconButton.styleFrom(
+                  backgroundColor: AppTheme.paleYellow,
+                ),
+              ),
+            ),
+          if (showSkip)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(onPressed: onSkip, child: const Text('Skip')),
+            ),
         ],
       ),
     );
   }
 }
 
-class _LaundryHeroPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final line = Paint()
-      ..color = Colors.white.withValues(alpha: 0.16)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    final accent = Paint()
-      ..color = AppTheme.washbinYellow.withValues(alpha: 0.8)
-      ..style = PaintingStyle.fill;
-    final blue = Paint()
-      ..color = AppTheme.royalBlue.withValues(alpha: 0.55)
-      ..style = PaintingStyle.fill;
+class _StepIcon extends StatelessWidget {
+  const _StepIcon({required this.title});
 
-    final right = size.width - 34;
-    final baseY = size.height - 50;
-    final machineRect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(right - 118, baseY - 96, 76, 92),
-      const Radius.circular(8),
-    );
+  final String title;
 
-    canvas.drawCircle(Offset(size.width * 0.46, baseY - 6), 94, line);
-    canvas.drawRRect(machineRect, line);
-    canvas.drawCircle(Offset(right - 80, baseY - 46), 22, line);
-    canvas.drawCircle(Offset(right - 80, baseY - 46), 12, line);
-    canvas.drawLine(
-      Offset(right - 118, baseY - 70),
-      Offset(right - 42, baseY - 70),
-      line,
-    );
-    canvas.drawCircle(Offset(right - 96, baseY - 82), 4, accent);
-    canvas.drawCircle(Offset(right - 80, baseY - 82), 4, blue);
-    canvas.drawCircle(Offset(right - 64, baseY - 82), 4, accent);
-
-    final basketPath = Path()
-      ..moveTo(right - 36, baseY - 56)
-      ..lineTo(right - 12, baseY - 56)
-      ..lineTo(right - 18, baseY - 4)
-      ..lineTo(right - 30, baseY - 4)
-      ..close();
-    canvas.drawPath(basketPath, line);
-    canvas.drawLine(
-      Offset(right - 33, baseY - 45),
-      Offset(right - 15, baseY - 45),
-      line,
-    );
-    canvas.drawLine(
-      Offset(right - 31, baseY - 31),
-      Offset(right - 17, baseY - 31),
-      line,
-    );
-
-    canvas.drawCircle(Offset(right - 28, baseY - 76), 11, accent);
-    canvas.drawCircle(Offset(right - 8, baseY - 76), 8, blue);
-    canvas.drawCircle(Offset(right - 18, baseY - 93), 6, line);
+  IconData get icon {
+    final value = title.toLowerCase();
+    if (value.contains('almost') || value.contains('name')) {
+      return Icons.person_rounded;
+    }
+    if (value.contains('code') || value.contains('message')) {
+      return Icons.sms_rounded;
+    }
+    return Icons.local_laundry_service_rounded;
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _HeroIconButton extends StatelessWidget {
-  const _HeroIconButton({
-    required this.icon,
-    required this.onPressed,
-    required this.tooltip,
-  });
-
-  final IconData icon;
-  final VoidCallback onPressed;
-  final String tooltip;
-
-  @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onPressed,
-      icon: Icon(icon),
-      tooltip: tooltip,
-      color: Colors.white,
-      style: IconButton.styleFrom(
-        backgroundColor: Colors.white.withValues(alpha: 0.16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    return Center(
+      child: Container(
+        width: 88,
+        height: 88,
+        decoration: const BoxDecoration(
+          color: AppTheme.softYellow,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(icon, color: AppTheme.accentInk, size: 38),
       ),
     );
   }

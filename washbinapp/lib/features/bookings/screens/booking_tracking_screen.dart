@@ -208,8 +208,8 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen>
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: Text(
           widget.serviceName ?? 'Your booking',
           style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -294,7 +294,7 @@ class _Body extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
           ),
           child: Column(
@@ -336,7 +336,7 @@ class _Body extends StatelessWidget {
               minimumSize: const Size.fromHeight(52),
               side: const BorderSide(color: AppTheme.line),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(18),
               ),
               textStyle: const TextStyle(
                 fontSize: 15,
@@ -364,7 +364,7 @@ class _StatusHeader extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppTheme.red,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -438,7 +438,7 @@ class _StartOtp extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.red, width: 1.6),
       ),
       child: Row(
@@ -503,7 +503,7 @@ class _CancellationNote extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.line),
       ),
       child: Column(
@@ -559,7 +559,7 @@ class _NoPartnerNote extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFFB45309).withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: const Color(0xFFB45309).withValues(alpha: 0.3),
         ),
@@ -602,7 +602,7 @@ class _Details extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.line),
       ),
       child: Column(

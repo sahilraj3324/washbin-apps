@@ -82,8 +82,8 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: const Text(
           'Booking summary',
           style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -97,7 +97,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(18),
                 border: Border.all(color: AppTheme.line),
               ),
               child: Column(
@@ -174,6 +174,13 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         decoration: const BoxDecoration(
           color: Colors.white,
           border: Border(top: BorderSide(color: AppTheme.line)),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x10000000),
+              blurRadius: 20,
+              offset: Offset(0, -6),
+            ),
+          ],
         ),
         child: SafeArea(
           top: false,
@@ -210,7 +217,7 @@ class _FailureNote extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.red.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppTheme.red.withValues(alpha: 0.25)),
       ),
       child: Row(

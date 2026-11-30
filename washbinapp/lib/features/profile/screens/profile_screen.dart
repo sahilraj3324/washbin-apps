@@ -101,63 +101,75 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 16),
         Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
           decoration: BoxDecoration(
-            color: AppTheme.washbinYellow,
+            color: Colors.white,
             borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppTheme.line),
           ),
-          child: Row(
+          child: Column(
             children: [
               const CircleAvatar(
-                radius: 31,
-                backgroundColor: Colors.white,
+                radius: 40,
+                backgroundColor: AppTheme.softYellow,
                 child: Icon(
                   Icons.person_rounded,
+                  color: AppTheme.accentInk,
+                  size: 38,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                customer?.name ?? 'Your account',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   color: AppTheme.ink,
-                  size: 31,
+                  fontSize: 21,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.3,
                 ),
               ),
-              const SizedBox(width: 15),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      customer?.name ?? 'Your account',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppTheme.ink,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: -0.2,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      customer == null ? '' : formatForDisplay(customer.phone),
-                      style: const TextStyle(
-                        color: AppTheme.ink,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (customer?.email != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        customer!.email!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.ink.withValues(alpha: 0.72),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ],
+              const SizedBox(height: 4),
+              Text(
+                customer == null ? '' : formatForDisplay(customer.phone),
+                style: const TextStyle(
+                  color: AppTheme.muted,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppTheme.ink),
+              if (customer?.email != null) ...[
+                const SizedBox(height: 2),
+                Text(
+                  customer!.email!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: _isSigningOut ? null : _signOut,
+          icon: const Icon(Icons.logout_rounded),
+          label: Text(_isSigningOut ? 'Signing out...' : 'Sign out'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.error,
+            minimumSize: const Size.fromHeight(48),
+            side: const BorderSide(color: AppTheme.line),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
         const SizedBox(height: 22),
@@ -168,6 +180,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             fontSize: 16,
             fontWeight: FontWeight.w900,
           ),
+        ),
+        const SizedBox(height: 10),
+        _ProfileAction(
+          icon: Icons.notifications_none_rounded,
+          title: 'Notifications',
+          subtitle: 'Booking updates and service alerts',
+          onTap: () => Navigator.of(context).push(AppRouter.notifications()),
         ),
         const SizedBox(height: 10),
         _ProfileAction(
@@ -188,25 +207,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             isSweeping: _isSweeping,
             onSweep: _isSweeping ? null : _runSweep,
           ),
-          const SizedBox(height: 20),
         ],
-        OutlinedButton.icon(
-          onPressed: _isSigningOut ? null : _signOut,
-          icon: const Icon(Icons.logout_rounded),
-          label: Text(_isSigningOut ? 'Signing out...' : 'Sign out'),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: Theme.of(context).colorScheme.error,
-            minimumSize: const Size.fromHeight(52),
-            side: const BorderSide(color: AppTheme.line),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            textStyle: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -317,7 +318,7 @@ class _DeveloperCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.line),
       ),
       child: Column(

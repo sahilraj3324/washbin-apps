@@ -127,8 +127,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: const Text(
           'Notifications',
           style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -142,7 +142,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               }
               return TextButton(
                 onPressed: _isMarkingAll ? null : _markAllRead,
-                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppTheme.accentInk,
+                ),
                 child: Text(_isMarkingAll ? 'Marking...' : 'Mark all read'),
               );
             },

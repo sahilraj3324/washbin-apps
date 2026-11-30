@@ -78,7 +78,7 @@ class _OtpInputState extends State<OtpInput> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: widget.enabled ? Colors.white : AppTheme.canvas,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(18),
                     border: Border.all(
                       color: widget.hasError
                           ? AppTheme.red

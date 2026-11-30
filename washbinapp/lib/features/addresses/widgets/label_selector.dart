@@ -50,17 +50,17 @@ class _LabelChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: isSelected ? AppTheme.red.withValues(alpha: 0.1) : Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      color: isSelected ? AppTheme.paleYellow : Colors.white,
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isSelected ? AppTheme.red : AppTheme.line,
+              color: isSelected ? AppTheme.washbinYellow : AppTheme.line,
               width: isSelected ? 1.6 : 1,
             ),
           ),
@@ -69,13 +69,13 @@ class _LabelChip extends StatelessWidget {
               Icon(
                 iconForLabel(label),
                 size: 20,
-                color: isSelected ? AppTheme.red : AppTheme.muted,
+                color: isSelected ? AppTheme.accentInk : AppTheme.muted,
               ),
               const SizedBox(height: 6),
               Text(
                 label.display,
                 style: TextStyle(
-                  color: isSelected ? AppTheme.red : AppTheme.muted,
+                  color: isSelected ? AppTheme.ink : AppTheme.muted,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                 ),

@@ -59,7 +59,11 @@ class _SplashScreenState extends State<SplashScreen>
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFF4D5A), AppTheme.red, AppTheme.darkRed],
+                colors: [
+                  AppTheme.paleYellow,
+                  AppTheme.washbinYellow,
+                  Color(0xFFE9B900),
+                ],
               ),
             ),
             child: Stack(
@@ -84,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen>
                           const Text(
                             'Washbin',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppTheme.ink,
                               fontSize: 46,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0,
@@ -97,16 +101,14 @@ class _SplashScreenState extends State<SplashScreen>
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.22),
-                              ),
+                              color: Colors.white.withValues(alpha: 0.68),
+                              borderRadius: BorderRadius.circular(99),
+                              border: Border.all(color: Colors.white),
                             ),
                             child: const Text(
                               'Trusted help for every home.',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppTheme.ink,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0,
@@ -150,8 +152,8 @@ class _SplashProgress extends StatelessWidget {
             margin: EdgeInsets.only(right: index == 3 ? 0 : 8),
             decoration: BoxDecoration(
               color: isActive
-                  ? Colors.white
-                  : Colors.white.withValues(alpha: 0.28),
+                  ? AppTheme.ink
+                  : AppTheme.ink.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
             ),
           ),

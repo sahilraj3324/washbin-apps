@@ -19,15 +19,15 @@ class NotificationTile extends StatelessWidget {
     final unread = !notification.isRead;
 
     return Material(
-      color: unread ? AppTheme.red.withValues(alpha: 0.05) : Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      color: unread ? AppTheme.paleYellow : Colors.white,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: unread
                   ? AppTheme.red.withValues(alpha: 0.35)
@@ -41,12 +41,12 @@ class NotificationTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppTheme.red.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppTheme.softYellow,
+                  shape: BoxShape.circle,
                 ),
                 child: Icon(
                   notification.type.icon,
-                  color: AppTheme.red,
+                  color: AppTheme.accentInk,
                   size: 20,
                 ),
               ),

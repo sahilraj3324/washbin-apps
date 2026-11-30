@@ -31,38 +31,49 @@ class BookingCreatedScreen extends StatelessWidget {
       // create a second booking. The only way on is Done.
       canPop: false,
       child: Scaffold(
-        backgroundColor: AppTheme.canvas,
+        backgroundColor: Colors.white,
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 40, 24, 28),
+            padding: const EdgeInsets.fromLTRB(24, 76, 24, 28),
             children: [
               Center(
                 child: Container(
                   width: 84,
                   height: 84,
                   decoration: BoxDecoration(
-                    color: AppTheme.red.withValues(alpha: 0.1),
+                    color: const Color(0xFFD9FAE9),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.check_rounded,
-                    color: AppTheme.red,
+                    color: AppTheme.green,
                     size: 44,
                   ),
                 ),
               ),
               const SizedBox(height: 22),
               const Text(
-                'Booking created',
+                "You're all set!",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppTheme.ink,
-                  fontSize: 26,
+                  fontSize: 29,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 8),
+              const Text(
+                'Booking created',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppTheme.green,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 0.4,
+                ),
+              ),
+              const SizedBox(height: 6),
               Text(
                 service.name,
                 textAlign: TextAlign.center,
@@ -79,7 +90,7 @@ class BookingCreatedScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: AppTheme.line),
                 ),
                 child: Column(
@@ -107,25 +118,7 @@ class BookingCreatedScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 28),
-              FilledButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  AppRouter.bookingTracking(
-                    bookingId: booking.id,
-                    serviceName: service.name,
-                    initial: booking,
-                  ),
-                ),
-                icon: const Icon(Icons.timeline_rounded),
-                label: const Text('Track booking'),
-              ),
-              const SizedBox(height: 6),
-              TextButton(
-                onPressed: () =>
-                    Navigator.of(context).popUntil((route) => route.isFirst),
-                child: const Text('Done'),
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 22),
               const Text(
                 'You can follow this booking from the Bookings tab.',
                 textAlign: TextAlign.center,
@@ -136,6 +129,42 @@ class BookingCreatedScreen extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+        bottomNavigationBar: Container(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(top: BorderSide(color: AppTheme.line)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        Navigator.of(context)
+                            .popUntil((route) => route.isFirst),
+                    child: const Text('Done'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      AppRouter.bookingTracking(
+                        bookingId: booking.id,
+                        serviceName: service.name,
+                        initial: booking,
+                      ),
+                    ),
+                    icon: const Icon(Icons.timeline_rounded),
+                    label: const Text('Track booking'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -153,12 +182,12 @@ class _StatusCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppTheme.red,
-        borderRadius: BorderRadius.circular(8),
+        color: AppTheme.paleYellow,
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
         children: [
-          Icon(_icon, color: Colors.white, size: 26),
+          Icon(_icon, color: AppTheme.accentInk, size: 26),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -167,7 +196,7 @@ class _StatusCard extends StatelessWidget {
                 Text(
                   status.display,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.ink,
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0,
@@ -177,7 +206,7 @@ class _StatusCard extends StatelessWidget {
                 Text(
                   status.explanation,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.82),
+                    color: AppTheme.muted,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     height: 1.3,

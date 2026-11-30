@@ -32,14 +32,14 @@ class AddressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: isBusy ? null : onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: isSelected ? AppTheme.red : AppTheme.line,
               width: isSelected ? 1.6 : 1,
@@ -52,12 +52,12 @@ class AddressCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppTheme.red.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppTheme.softYellow,
+                  shape: BoxShape.circle,
                 ),
                 child: Icon(
                   iconForLabel(address.label),
-                  color: AppTheme.red,
+                  color: AppTheme.accentInk,
                   size: 20,
                 ),
               ),
@@ -152,8 +152,8 @@ class _DefaultPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: AppTheme.red.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
+        color: AppTheme.softYellow,
+        borderRadius: BorderRadius.circular(99),
       ),
       child: const Text(
         'Default',

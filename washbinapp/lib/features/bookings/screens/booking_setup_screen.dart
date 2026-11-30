@@ -103,8 +103,8 @@ class _BookingSetupScreenState extends State<BookingSetupScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: const Text(
           'When do you need it?',
           style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -114,22 +114,40 @@ class _BookingSetupScreenState extends State<BookingSetupScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           children: [
-            _TypeCard(
-              type: BookingType.instant,
-              title: 'Book now',
-              subtitle: 'We start looking for a partner right away',
-              icon: Icons.bolt_rounded,
-              isSelected: !_draft.isScheduled,
-              onTap: () => _setType(BookingType.instant),
+            const Text(
+              'Book a home service',
+              style: TextStyle(
+                color: AppTheme.ink,
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                letterSpacing: -0.5,
+              ),
             ),
-            const SizedBox(height: 12),
-            _TypeCard(
-              type: BookingType.scheduled,
-              title: 'Schedule',
-              subtitle: 'Pick a date and time that suits you',
-              icon: Icons.event_rounded,
-              isSelected: _draft.isScheduled,
-              onTap: () => _setType(BookingType.scheduled),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: _TypeCard(
+                    type: BookingType.instant,
+                    title: 'Book now',
+                    subtitle: 'Find help right away',
+                    icon: Icons.bolt_rounded,
+                    isSelected: !_draft.isScheduled,
+                    onTap: () => _setType(BookingType.instant),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _TypeCard(
+                    type: BookingType.scheduled,
+                    title: 'Schedule',
+                    subtitle: 'Pick a date and time',
+                    icon: Icons.calendar_month_rounded,
+                    isSelected: _draft.isScheduled,
+                    onTap: () => _setType(BookingType.scheduled),
+                  ),
+                ),
+              ],
             ),
             if (_draft.isScheduled) ...[
               const SizedBox(height: 16),
@@ -204,63 +222,66 @@ class _TypeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: isSelected ? AppTheme.red.withValues(alpha: 0.08) : Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      color: isSelected ? AppTheme.paleYellow : Colors.white,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          height: 164,
+          padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: isSelected ? AppTheme.red : AppTheme.line,
+              color: isSelected ? AppTheme.washbinYellow : AppTheme.line,
               width: isSelected ? 1.6 : 1,
             ),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 width: 44,
                 height: 44,
-                decoration: BoxDecoration(
-                  color: AppTheme.red.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8),
+                decoration: const BoxDecoration(
+                  color: AppTheme.softYellow,
+                  shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: AppTheme.red, size: 22),
+                child: Icon(icon, color: AppTheme.accentInk, size: 22),
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
+              const Spacer(),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
                       title,
                       style: const TextStyle(
                         color: AppTheme.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 0,
+                        letterSpacing: -0.2,
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                  Icon(
+                    isSelected
+                        ? Icons.check_circle_rounded
+                        : Icons.chevron_right_rounded,
+                    color: isSelected ? AppTheme.accentInk : AppTheme.muted,
+                    size: 20,
+                  ),
+                ],
               ),
-              Icon(
-                isSelected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_unchecked_rounded,
-                color: isSelected ? AppTheme.red : AppTheme.line,
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                maxLines: 2,
+                style: const TextStyle(
+                  color: AppTheme.muted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  height: 1.25,
+                ),
               ),
             ],
           ),
@@ -282,14 +303,14 @@ class _ScheduleRow extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onPick,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppTheme.line),
           ),
           child: Row(

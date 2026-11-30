@@ -211,8 +211,8 @@ class _AddressFormScreenState extends State<AddressFormScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        backgroundColor: AppTheme.red,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.ink,
         title: Text(
           _isEditing ? 'Edit address' : 'Add address',
           style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0),
@@ -383,7 +383,7 @@ class _LocationRow extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.line),
       ),
       child: Row(

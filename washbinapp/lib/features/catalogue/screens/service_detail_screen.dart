@@ -77,7 +77,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                   surfaceTintColor: Colors.transparent,
                   flexibleSpace: FlexibleSpaceBar(
                     background: RemoteImage(
-                      url: service.imageUrl ?? service.iconUrl,
+                      url: service.heroImageUrl,
                       fallbackIcon: Icons.cleaning_services_rounded,
                       borderRadius: 0,
                       iconSize: 64,

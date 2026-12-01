@@ -35,6 +35,23 @@ void main() {
       expect(service.categoryId, 'cat-1');
     });
 
+    test('a category uses its icon, then falls back to its uploaded image', () {
+      final withIcon = Category.fromJson({
+        '_id': 'cat-1',
+        'name': 'Wash',
+        'imageUrl': 'https://example.com/category.jpg',
+        'iconUrl': 'https://example.com/category-icon.png',
+      });
+      final imageOnly = Category.fromJson({
+        '_id': 'cat-2',
+        'name': 'Clean',
+        'imageUrl': 'https://example.com/clean.jpg',
+      });
+
+      expect(withIcon.displayIconUrl, 'https://example.com/category-icon.png');
+      expect(imageOnly.displayIconUrl, 'https://example.com/clean.jpg');
+    });
+
     test('missing optional fields become null, not empty strings', () {
       final service = Service.fromJson({
         '_id': 'svc-1',

@@ -34,4 +34,9 @@ class Category {
   final String? iconUrl;
   final int sortOrder;
   final bool isActive;
+
+  /// Prefer a dedicated category icon when one exists. The current Admin
+  /// stores its category upload as imageUrl, so that remains a supported
+  /// fallback rather than being ignored by the app.
+  String? get displayIconUrl => iconUrl ?? imageUrl;
 }

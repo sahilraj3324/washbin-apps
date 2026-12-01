@@ -37,7 +37,7 @@ class ServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               RemoteImage(
-                url: service.imageUrl ?? service.iconUrl,
+                url: service.thumbnailUrl,
                 fallbackIcon: Icons.cleaning_services_rounded,
                 width: 92,
                 height: 96,

@@ -52,6 +52,37 @@ void main() {
       expect(service.durationLabel, isNull);
     });
 
+    test('cards prefer the service icon while details prefer the image', () {
+      final service = Service.fromJson({
+        '_id': 'svc-1',
+        'categoryId': 'cat-1',
+        'name': 'Car wash',
+        'description': 'Exterior and interior cleaning.',
+        'pricingType': 'fixed',
+        'basePrice': 299,
+        'imageUrl': 'https://example.com/service.jpg',
+        'iconUrl': 'https://example.com/service-icon.png',
+      });
+
+      expect(service.thumbnailUrl, 'https://example.com/service-icon.png');
+      expect(service.heroImageUrl, 'https://example.com/service.jpg');
+    });
+
+    test('icon and image views fall back to whichever asset exists', () {
+      final service = Service.fromJson({
+        '_id': 'svc-1',
+        'categoryId': 'cat-1',
+        'name': 'Car wash',
+        'description': '',
+        'pricingType': 'fixed',
+        'basePrice': 299,
+        'imageUrl': 'https://example.com/service.jpg',
+      });
+
+      expect(service.thumbnailUrl, service.imageUrl);
+      expect(service.heroImageUrl, service.imageUrl);
+    });
+
     test('an unknown pricing type falls back to fixed', () {
       expect(PricingType.parse('per_square_foot'), PricingType.fixed);
       expect(PricingType.parse(null), PricingType.fixed);

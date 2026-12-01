@@ -71,6 +71,14 @@ class Service {
   final bool isActive;
   final int sortOrder;
 
+  /// Compact catalogue cards should use the icon chosen in Admin. Older
+  /// records may only have a full-size image, so it remains the fallback.
+  String? get thumbnailUrl => iconUrl ?? imageUrl;
+
+  /// The detail header has room for the full service image. An icon still
+  /// keeps older/partially-filled records from showing an empty placeholder.
+  String? get heroImageUrl => imageUrl ?? iconUrl;
+
   /// `₹299`, `₹299/hr`, or `From ₹299`, depending on how the price is meant
   /// to be read. Paise are shown only when the price actually has them.
   String get priceLabel {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:washbinapp/core/theme/app_theme.dart';
+import 'package:washbinapp/core/widgets/remote_image.dart';
 import 'package:washbinapp/features/catalogue/domain/category.dart';
 
 /// One tile in the "What do you need?" grid.
@@ -37,14 +38,13 @@ class CategoryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Center(
-                  child: Container(
+                  child: RemoteImage(
+                    url: category.displayIconUrl,
+                    fallbackIcon: icon,
                     width: 64,
                     height: 64,
-                    decoration: const BoxDecoration(
-                      color: AppTheme.softYellow,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(icon, color: AppTheme.accentInk, size: 29),
+                    borderRadius: 32,
+                    iconSize: 29,
                   ),
                 ),
               ),

@@ -7,11 +7,11 @@ class FakeMessagingService extends MessagingService {
   FakeMessagingService({this.initialToken = 'test-fcm-token'});
 
   final String? initialToken;
-  final tokenRefreshController = StreamController<String>.broadcast();
+  final registrationController = StreamController<String>.broadcast();
   final foregroundController = StreamController<PushPayload>.broadcast();
   final openedController = StreamController<PushPayload>.broadcast();
   var permissionRequests = 0;
-  var deleteTokenCalls = 0;
+  var unregisterCalls = 0;
 
   @override
   String get platform => 'android';
@@ -23,10 +23,15 @@ class FakeMessagingService extends MessagingService {
   }
 
   @override
-  Future<String?> getToken() async => initialToken;
+  Future<void> register() async {
+    final token = initialToken;
+    if (token != null) {
+      registrationController.add(token);
+    }
+  }
 
   @override
-  Stream<String> get onTokenRefresh => tokenRefreshController.stream;
+  Stream<String> get onRegistered => registrationController.stream;
 
   @override
   Stream<PushPayload> get onForegroundMessage => foregroundController.stream;
@@ -38,7 +43,7 @@ class FakeMessagingService extends MessagingService {
   Future<PushPayload?> initialMessage() async => null;
 
   @override
-  Future<void> deleteToken() async {
-    deleteTokenCalls++;
+  Future<void> unregister() async {
+    unregisterCalls++;
   }
 }

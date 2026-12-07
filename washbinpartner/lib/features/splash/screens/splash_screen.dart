@@ -3,12 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:washbinpartner/core/theme/app_theme.dart';
 import 'package:washbinpartner/features/common/widgets/washbin_logo.dart';
+import 'package:washbinpartner/features/splash/widgets/splash_motion_background.dart';
 
-/// The startup screen, and nothing more.
-///
-/// Deciding who is signed in used to happen here; it now belongs to
-/// `SessionController`, which holds this screen up for a minimum duration and
-/// then hands over to `AppGate`. This widget only animates.
+/// Animated startup branding shared with the Washbin customer app.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -26,7 +23,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _introController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1100),
+      duration: const Duration(milliseconds: 1300),
     )..forward();
     _motionController = AnimationController(
       vsync: this,
@@ -58,11 +55,16 @@ class _SplashScreenState extends State<SplashScreen>
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFF4D5A), AppTheme.red, AppTheme.darkRed],
+                colors: [
+                  AppTheme.paleYellow,
+                  AppTheme.washbinYellow,
+                  Color(0xFFE9B900),
+                ],
               ),
             ),
             child: Stack(
               children: [
+                SplashMotionBackground(progress: _motionController.value),
                 Center(
                   child: Transform.translate(
                     offset: Offset(0, 28 * (1 - softIntro) + float * 5),
@@ -75,50 +77,46 @@ class _SplashScreenState extends State<SplashScreen>
                             angle: float * 0.04,
                             child: Transform.scale(
                               scale: intro.clamp(0.0, 1.0),
-                              child: const WashbinLogo(size: 118),
+                              child: const WashbinLogo(size: 128),
                             ),
                           ),
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 30),
                           const Text(
                             'Washbin',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 44,
+                              color: AppTheme.ink,
+                              fontSize: 46,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0,
-                              height: 1,
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          Text(
+                          const SizedBox(height: 4),
+                          const Text(
                             'PARTNER',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.88),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 5,
+                              color: AppTheme.accentInk,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 4,
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 12),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.22),
-                              ),
+                              color: Colors.white.withValues(alpha: 0.68),
+                              borderRadius: BorderRadius.circular(99),
+                              border: Border.all(color: Colors.white),
                             ),
                             child: const Text(
                               'Work that comes to you.',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppTheme.ink,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: 0,
                               ),
                             ),
                           ),
@@ -159,8 +157,8 @@ class _SplashProgress extends StatelessWidget {
             margin: EdgeInsets.only(right: index == 3 ? 0 : 8),
             decoration: BoxDecoration(
               color: isActive
-                  ? Colors.white
-                  : Colors.white.withValues(alpha: 0.28),
+                  ? AppTheme.ink
+                  : AppTheme.ink.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
             ),
           ),

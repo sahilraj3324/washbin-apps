@@ -27,15 +27,19 @@ class MessagingService {
     }
   }
 
-  Future<String?> getToken() async {
+  Future<void> register() async {
     try {
-      return await _messaging.getToken();
-    } catch (_) {
-      return null;
-    }
+      await _messaging.register();
+    } catch (_) {}
   }
 
-  Stream<String> get onTokenRefresh => _messaging.onTokenRefresh;
+  Stream<String> get onRegistered {
+    try {
+      return _messaging.onRegistered;
+    } catch (_) {
+      return const Stream.empty();
+    }
+  }
 
   Stream<PushPayload> get onForegroundMessage =>
       FirebaseMessaging.onMessage.map(_toPayload);
@@ -52,9 +56,9 @@ class MessagingService {
     }
   }
 
-  Future<void> deleteToken() async {
+  Future<void> unregister() async {
     try {
-      await _messaging.deleteToken();
+      await _messaging.unregister();
     } catch (_) {}
   }
 

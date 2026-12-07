@@ -45,8 +45,8 @@ class AppErrorView extends StatelessWidget {
               width: 66,
               height: 66,
               decoration: BoxDecoration(
-                color: AppTheme.red.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+                color: AppTheme.softYellow,
+                shape: BoxShape.circle,
               ),
               child: Icon(icon, color: AppTheme.red, size: 32),
             ),

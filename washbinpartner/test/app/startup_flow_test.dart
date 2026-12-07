@@ -695,7 +695,7 @@ void main() {
     expect(phoneAuth.signOutCount, 1);
     expect(backend.registeredDeviceTokens.single['token'], 'test-fcm-token');
     expect(backend.deactivatedDeviceTokens, ['test-fcm-token']);
-    expect(messaging.deleteTokenCalls, 1);
+    expect(messaging.unregisterCalls, 1);
   });
 
   testWidgets('signing out from onboarding works too', (tester) async {

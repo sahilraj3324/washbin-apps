@@ -16,7 +16,7 @@ class PushNotifications extends ChangeNotifier {
   final NotificationRepository _inbox;
   final MessagingService _fcm;
 
-  StreamSubscription<String>? _tokenRefresh;
+  StreamSubscription<String>? _registration;
   StreamSubscription<PushPayload>? _foreground;
   StreamSubscription<PushPayload>? _opened;
 
@@ -41,11 +41,11 @@ class PushNotifications extends ChangeNotifier {
     _isActive = true;
 
     await _fcm.requestPermission();
-    await _registerCurrentToken();
 
-    _tokenRefresh = _fcm.onTokenRefresh.listen(_register);
+    _registration = _fcm.onRegistered.listen(_register);
     _foreground = _fcm.onForegroundMessage.listen(_handleForeground);
     _opened = _fcm.onNotificationOpened.listen(_handleOpened);
+    await _fcm.register();
 
     final initial = await _fcm.initialMessage();
     if (initial != null) {
@@ -61,10 +61,10 @@ class PushNotifications extends ChangeNotifier {
     }
     _isActive = false;
 
-    unawaited(_tokenRefresh?.cancel() ?? Future<void>.value());
+    unawaited(_registration?.cancel() ?? Future<void>.value());
     unawaited(_foreground?.cancel() ?? Future<void>.value());
     unawaited(_opened?.cancel() ?? Future<void>.value());
-    _tokenRefresh = null;
+    _registration = null;
     _foreground = null;
     _opened = null;
 
@@ -73,7 +73,7 @@ class PushNotifications extends ChangeNotifier {
       deactivation = _deactivate(token);
     }
 
-    await _fcm.deleteToken();
+    await _fcm.unregister();
     _token = null;
     _unreadCount = 0;
     notifyListeners();
@@ -107,19 +107,12 @@ class PushNotifications extends ChangeNotifier {
     }
   }
 
-  Future<void> _registerCurrentToken() async {
-    final token = await _fcm.getToken();
-    if (token != null) {
-      await _register(token);
-    }
-  }
-
   Future<void> _register(String token) async {
     try {
       await _inbox.registerDevice(token: token, platform: _fcm.platform);
       _token = token;
     } on ApiException {
-      // Retried on next sign-in or FCM token refresh.
+      // Retried on next sign-in or FCM registration refresh.
     }
   }
 
@@ -137,7 +130,7 @@ class PushNotifications extends ChangeNotifier {
 
   @override
   void dispose() {
-    _tokenRefresh?.cancel();
+    _registration?.cancel();
     _foreground?.cancel();
     _opened?.cancel();
     super.dispose();

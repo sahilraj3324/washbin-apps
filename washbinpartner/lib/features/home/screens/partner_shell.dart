@@ -7,11 +7,8 @@ import 'package:washbinpartner/features/jobs/screens/jobs_screen.dart';
 import 'package:washbinpartner/features/notifications/screens/notifications_screen.dart';
 import 'package:washbinpartner/features/profile/screens/profile_screen.dart';
 
-/// The approved partner's app: the four places the product needs, wired up
-/// now so later phases fill a tab rather than restructure navigation.
-///
-/// Only Home and Profile do anything in Phase 1. Jobs and Bookings are here
-/// because moving a tab later moves every partner's muscle memory with it.
+/// The approved partner's app, using the same floating navigation language as
+/// the customer-facing Washbin app.
 class PartnerShell extends StatefulWidget {
   const PartnerShell({super.key});
 
@@ -72,6 +69,7 @@ class _PartnerShellState extends State<PartnerShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       backgroundColor: AppTheme.canvas,
       body: SafeArea(
         // IndexedStack rather than a swap, so a tab keeps its scroll position
@@ -90,10 +88,122 @@ class _PartnerShellState extends State<PartnerShell> {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
-        destinations: _tabs,
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(34),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.ink.withValues(alpha: 0.16),
+                blurRadius: 28,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(34),
+            child: _FloatingNavigation(
+              selectedIndex: _index,
+              onSelected: (index) => setState(() => _index = index),
+              destinations: _tabs,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FloatingNavigation extends StatelessWidget {
+  const _FloatingNavigation({
+    required this.selectedIndex,
+    required this.onSelected,
+    required this.destinations,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+  final List<NavigationDestination> destinations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 68,
+      padding: const EdgeInsets.all(6),
+      color: Colors.white,
+      child: Row(
+        children: [
+          for (var index = 0; index < destinations.length; index++)
+            Expanded(
+              child: _FloatingDestination(
+                destination: destinations[index],
+                selected: index == selectedIndex,
+                onTap: () => onSelected(index),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FloatingDestination extends StatelessWidget {
+  const _FloatingDestination({
+    required this.destination,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final NavigationDestination destination;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = selected ? Colors.white : AppTheme.ink;
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: destination.label,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(28),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            decoration: BoxDecoration(
+              color: selected ? AppTheme.ink : Colors.transparent,
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconTheme(
+                  data: IconThemeData(color: foreground, size: 22),
+                  child: selected
+                      ? (destination.selectedIcon ?? destination.icon)
+                      : destination.icon,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  destination.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: foreground,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

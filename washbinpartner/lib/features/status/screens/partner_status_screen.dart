@@ -118,7 +118,7 @@ class _PartnerStatusScreenState extends State<PartnerStatusScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(22),
                 border: Border.all(color: AppTheme.line),
               ),
               child: Column(
@@ -131,7 +131,7 @@ class _PartnerStatusScreenState extends State<PartnerStatusScreen> {
                         height: 44,
                         decoration: BoxDecoration(
                           color: accent.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(13),
                         ),
                         child: Icon(widget.icon, color: accent, size: 24),
                       ),

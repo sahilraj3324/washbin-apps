@@ -29,7 +29,7 @@ class Customer {
   });
 
   /// Accepts both shapes the API produces: `id` from
-  /// `POST /customer-auth/phone`, and Mongo's `_id` from `GET /customers/:id`.
+  /// `POST /customer-auth/phone`, and Mongo's `_id` from `GET /customers/me`.
   factory Customer.fromJson(Map<String, dynamic> json) {
     final id = json['id'] ?? json['_id'];
 

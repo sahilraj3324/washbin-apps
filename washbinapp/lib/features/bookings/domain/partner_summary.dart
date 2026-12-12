@@ -3,10 +3,9 @@ import 'package:washbinapp/features/catalogue/domain/json_field.dart';
 /// The bit of a partner a customer is allowed to see.
 ///
 /// Not currently sent by the API. `GET /bookings/:id` returns only
-/// `assignedPartnerId`, and the one route that reads a partner —
-/// `GET /partners/:id` — is an unauthenticated admin route that answers with
-/// verification documents, the Firebase uid and the partner's email. None of
-/// that belongs on a customer's device, so this app does not call it.
+/// `assignedPartnerId`; the public API intentionally has no route that reads a
+/// partner by id because the full partner record contains private data that
+/// does not belong on a customer's device.
 ///
 /// Everything here is therefore optional, and the tracking screen shows only
 /// what it actually has. The day the booking response carries an

@@ -267,6 +267,7 @@ class FakeBackend {
         'database': {'state': 'connected'},
       }),
       '/addresses/check-serviceability' => _checkServiceability(request),
+      '/customers/me' => _profile(),
       '/addresses/me' =>
         request.method == 'POST' ? _createAddress(request) : _listAddresses(),
       '/bookings' =>
@@ -290,7 +291,6 @@ class FakeBackend {
         request,
         path.split('/').last,
       ),
-      _ when path.startsWith('/customers/') => _profile(),
       _ when path.startsWith('/categories/') && path.endsWith('/services') =>
         _servicesInCategory(path.split('/')[2]),
       _ when path.startsWith('/services/') => _service(path.split('/')[2]),

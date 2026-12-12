@@ -155,7 +155,7 @@ class SessionController extends ChangeNotifier {
     _tokens.write(result.accessToken);
 
     try {
-      final customer = await _customers.getCustomer(result.id);
+      final customer = await _customers.getCustomer();
       return _Resolution(SessionStatus.authenticated, customer: customer);
     } on ApiException catch (error) {
       if (error.kind == ApiErrorKind.unauthorized) {
@@ -231,14 +231,12 @@ class SessionController extends ChangeNotifier {
 
   /// Re-reads the profile from the server, e.g. after it was edited.
   Future<void> refreshCustomer() async {
-    final id = _customer?.id;
-
-    if (id == null || _status != SessionStatus.authenticated) {
+    if (_customer == null || _status != SessionStatus.authenticated) {
       return;
     }
 
     try {
-      _customer = await _customers.getCustomer(id);
+      _customer = await _customers.getCustomer();
       notifyListeners();
     } on ApiException {
       // Keep showing what we already have rather than emptying the screen.

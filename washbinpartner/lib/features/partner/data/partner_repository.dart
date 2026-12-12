@@ -22,10 +22,8 @@ class SubmitForReviewResult {
 /// Reads and writes the signed-in partner's own record.
 ///
 /// Everything here goes through `/partners/me`, which takes the partner id
-/// from the bearer token. There is deliberately no path that names a partner
-/// id: `PATCH /partners/:id` is unguarded on the server and accepts
-/// `authUserId` and `phone`, so using it from the app would be handing the
-/// client the keys to any account.
+/// from the bearer token. The public API deliberately has no path that names a
+/// partner id, so a client cannot read or edit somebody else's account.
 class PartnerRepository {
   PartnerRepository({required ApiClient apiClient}) : _api = apiClient;
 
@@ -71,7 +69,10 @@ class PartnerRepository {
   /// incomplete or no service has been chosen — the app checks both first, so
   /// reaching that is a sign the two rules have drifted apart.
   Future<SubmitForReviewResult> submitForReview() async {
-    final json = await _api.postJson('/partners/me/submit-for-review', const {});
+    final json = await _api.postJson(
+      '/partners/me/submit-for-review',
+      const {},
+    );
     return SubmitForReviewResult.fromJson(json);
   }
 }

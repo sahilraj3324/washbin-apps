@@ -63,7 +63,7 @@ void main() {
       await built.session.start(holdSplash: false);
 
       expect(
-        backend.authorizationHeaders['/customers/customer-1'],
+        backend.authorizationHeaders['/customers/me'],
         'Bearer washbin-token',
       );
       // The exchange itself is how a token is obtained, so it has none yet.

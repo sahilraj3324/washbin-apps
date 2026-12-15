@@ -79,27 +79,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final completeness = ProfileCompleteness.of(partner);
 
     return RefreshIndicator(
-      color: AppTheme.red,
+      color: AppTheme.accentInk,
       onRefresh: _refresh,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 120),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
+          const _PageHeading(),
+          const SizedBox(height: 24),
           _Header(partner: partner),
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
           _VerificationRow(partner: partner),
           if (!completeness.isComplete) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             _IncompleteNote(completeness: completeness),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: 28),
+          const _SectionTitle('Manage your account'),
+          const SizedBox(height: 14),
+          _Action(
+            icon: Icons.edit_outlined,
+            title: 'Edit profile',
+            subtitle: 'Business details, experience, and address',
+            onTap: () =>
+                Navigator.of(context).push(AppRouter.profileEdit(partner)),
+          ),
+          const SizedBox(height: 10),
+          _Action(
+            icon: Icons.home_repair_service_outlined,
+            title: 'My services',
+            subtitle: 'Choose the work you take on',
+            onTap: () => Navigator.of(context).push(AppRouter.myServices()),
+          ),
+          const SizedBox(height: 28),
+          const _SectionTitle('Your details'),
+          const SizedBox(height: 14),
           _Card(
             children: [
               _InfoRow(label: 'Owner', value: partner.ownerName),
-              _InfoRow(
-                label: 'Mobile',
-                value: formatForDisplay(partner.phone),
-              ),
+              _InfoRow(label: 'Mobile', value: formatForDisplay(partner.phone)),
               _InfoRow(label: 'Email', value: partner.email ?? 'Not added'),
               _InfoRow(
                 label: 'Experience',
@@ -125,41 +143,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          _Action(
-            icon: Icons.edit_outlined,
-            title: 'Edit profile',
-            subtitle: 'Business details, experience, and where you are based',
-            onTap: () => Navigator.of(context).push(
-              AppRouter.profileEdit(partner),
-            ),
-          ),
-          const SizedBox(height: 10),
-          _Action(
-            icon: Icons.home_repair_service_outlined,
-            title: 'My services',
-            subtitle: 'Choose the work you take on',
-            onTap: () => Navigator.of(context).push(AppRouter.myServices()),
-          ),
           if (!AppConfig.isProduction) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: 28),
             _BackendCard(
               isChecking: _isCheckingHealth,
               result: _healthResult,
               onCheck: _checkBackend,
             ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
           OutlinedButton.icon(
             onPressed: _isSigningOut ? null : _signOut,
             icon: const Icon(Icons.logout_rounded),
             label: Text(_isSigningOut ? 'Signing out...' : 'Sign out'),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.red,
-              minimumSize: const Size.fromHeight(52),
+              foregroundColor: AppTheme.ink,
+              backgroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(54),
               side: const BorderSide(color: AppTheme.line),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(18),
               ),
               textStyle: const TextStyle(
                 fontSize: 15,
@@ -168,6 +171,85 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _PageHeading extends StatelessWidget {
+  const _PageHeading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Profile',
+                style: TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 27,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.9,
+                ),
+              ),
+              SizedBox(height: 3),
+              Text(
+                'Your business and account details',
+                style: TextStyle(
+                  color: AppTheme.muted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: 10),
+        _HeadingIcon(),
+      ],
+    );
+  }
+}
+
+class _HeadingIcon extends StatelessWidget {
+  const _HeadingIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFE27F),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Icon(
+        Icons.person_outline_rounded,
+        color: AppTheme.ink,
+        size: 27,
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      title,
+      style: const TextStyle(
+        color: AppTheme.ink,
+        fontSize: 20,
+        fontWeight: FontWeight.w900,
+        letterSpacing: -0.5,
       ),
     );
   }
@@ -182,51 +264,82 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final image = partner.profileImage;
 
-    return Row(
-      children: [
-        CircleAvatar(
-          radius: 30,
-          backgroundColor: AppTheme.red.withValues(alpha: 0.12),
-          // Uploading a photo is not built — there is no file storage behind
-          // the API yet — but one set elsewhere is shown.
-          backgroundImage: image == null ? null : NetworkImage(image),
-          child: image != null
-              ? null
-              : const Icon(
-                  Icons.store_mall_directory_rounded,
-                  color: AppTheme.red,
-                  size: 30,
-                ),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFFF8E4), Color(0xFFFFE9A0)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                partner.businessName,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppTheme.ink,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                formatForDisplay(partner.phone),
-                style: const TextStyle(
-                  color: AppTheme.muted,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: const Color(0xFFFFE7A0)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: CircleAvatar(
+              radius: 31,
+              backgroundColor: AppTheme.softYellow,
+              // Uploading a photo is not built, but one set elsewhere is shown.
+              backgroundImage: image == null ? null : NetworkImage(image),
+              child: image != null
+                  ? null
+                  : const Icon(
+                      Icons.storefront_rounded,
+                      color: AppTheme.ink,
+                      size: 30,
+                    ),
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 15),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  partner.businessName,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.ink,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.5,
+                    height: 1.15,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  partner.ownerName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.ink,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  formatForDisplay(partner.phone),
+                  style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -239,32 +352,59 @@ class _VerificationRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isApproved = partner.stage == PartnerStage.approved;
-    final accent = isApproved ? const Color(0xFF1B8A4B) : AppTheme.red;
+    final accent = isApproved ? AppTheme.green : AppTheme.accentInk;
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.line),
+        color: isApproved ? const Color(0xFFF1FAF3) : AppTheme.paleYellow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isApproved ? const Color(0xFFD7ECD9) : const Color(0xFFFFE9A0),
+        ),
       ),
       child: Row(
         children: [
-          Icon(
-            isApproved ? Icons.verified_rounded : Icons.hourglass_top_rounded,
-            color: accent,
-            size: 20,
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.8),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(
+              isApproved
+                  ? Icons.verified_user_outlined
+                  : Icons.hourglass_top_rounded,
+              color: accent,
+              size: 21,
+            ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              partner.stage.label,
-              style: TextStyle(
-                color: accent,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  partner.stage.label,
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  isApproved
+                      ? 'Your account is ready for jobs'
+                      : 'View your account status here',
+                  style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -281,11 +421,11 @@ class _IncompleteNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.red.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.line),
+        color: AppTheme.paleYellow,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFFFE9A0)),
       ),
       child: Text(
         'Still to add: '
@@ -309,11 +449,18 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppTheme.line),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.ink.withValues(alpha: 0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: Column(children: children),
     );
@@ -329,12 +476,12 @@ class _InfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 96,
+            width: 103,
             child: Text(
               label,
               style: const TextStyle(
@@ -378,26 +525,26 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(20),
         child: Ink(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppTheme.line),
           ),
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 46,
+                height: 46,
                 decoration: BoxDecoration(
-                  color: AppTheme.red.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppTheme.softYellow,
+                  borderRadius: BorderRadius.circular(15),
                 ),
-                child: Icon(icon, color: AppTheme.red, size: 21),
+                child: Icon(icon, color: AppTheme.ink, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -456,7 +603,7 @@ class _BackendCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppTheme.line),
       ),
       child: Column(
@@ -488,11 +635,11 @@ class _BackendCard extends StatelessWidget {
               isChecking ? 'Checking...' : 'Check backend connection',
             ),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.red,
+              foregroundColor: AppTheme.accentInk,
               minimumSize: const Size.fromHeight(46),
               side: const BorderSide(color: AppTheme.line),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
           ),

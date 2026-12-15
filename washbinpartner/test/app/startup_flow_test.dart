@@ -220,6 +220,33 @@ void main() {
     expect(backend.requestCounts['/availability/me'], 1);
   });
 
+  testWidgets('home fits a phone viewport and opens alerts', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      WashbinPartnerApp(
+        services: _services(
+          _known('verified'),
+          FakePhoneAuthService(storedIdToken: 'stored-id-token'),
+        ),
+      ),
+    );
+    await _passSplash(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.text('You are Offline'), findsOneWidget);
+    await tester.tap(find.byTooltip('Alerts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('This Month'), 250);
+    await tester.scrollUntilVisible(find.text('Recent Jobs'), 250);
+  });
+
   testWidgets('home shows dashboard counts earnings and recent jobs', (
     tester,
   ) async {

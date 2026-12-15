@@ -73,12 +73,16 @@ void main() {
     expect(backend.requestCounts['/bookings'], afterHome + 1);
   });
 
-  testWidgets('an empty list says so and points at Home', (tester) async {
+  testWidgets('an empty list offers a path to services', (tester) async {
     await _signedIn(tester, FakeBackend());
     await _openBookings(tester);
 
     expect(find.text('No bookings yet'), findsOneWidget);
-    expect(find.textContaining('Pick a service from Home'), findsOneWidget);
+    expect(find.text('Explore services'), findsOneWidget);
+
+    await tester.tap(find.text('Explore services'));
+    await tester.pumpAndSettle();
+    expect(find.text('All services'), findsOneWidget);
   });
 
   testWidgets('a booking shows its service, status, time and price', (

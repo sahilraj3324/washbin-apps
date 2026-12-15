@@ -9,7 +9,6 @@ import 'package:washbinapp/core/theme/app_theme.dart';
 import 'package:washbinapp/core/widgets/app_empty_view.dart';
 import 'package:washbinapp/core/widgets/app_error_view.dart';
 import 'package:washbinapp/core/widgets/app_loading_indicator.dart';
-import 'package:washbinapp/core/widgets/remote_image.dart';
 import 'package:washbinapp/features/addresses/domain/address.dart';
 import 'package:washbinapp/features/bookings/domain/booking.dart';
 import 'package:washbinapp/features/bookings/widgets/active_booking_card.dart';
@@ -17,6 +16,7 @@ import 'package:washbinapp/features/catalogue/data/catalogue_repository.dart';
 import 'package:washbinapp/features/catalogue/domain/category.dart';
 import 'package:washbinapp/features/catalogue/domain/home_catalogue.dart';
 import 'package:washbinapp/features/catalogue/domain/service.dart';
+import 'package:washbinapp/features/catalogue/widgets/service_image.dart';
 import 'package:washbinapp/features/notifications/widgets/unread_badge.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -606,20 +606,6 @@ class _PopularCard extends StatelessWidget {
   const _PopularCard({required this.service});
   final Service service;
 
-  String? get _fallbackPhoto {
-    final name = '${service.slug} ${service.name}'.toLowerCase();
-    if (name.contains('car') && name.contains('wash')) {
-      return 'assets/images/service_car_wash.jpg';
-    }
-    if (name.contains('laundry') || name.contains('clothes')) {
-      return 'assets/images/service_laundry.jpg';
-    }
-    if (name.contains('clean')) {
-      return 'assets/images/service_cleaning.jpg';
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -644,25 +630,12 @@ class _PopularCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (service.imageUrl == null && _fallbackPhoto != null)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(
-                    _fallbackPhoto!,
-                    width: 156,
-                    height: 91,
-                    fit: BoxFit.cover,
-                  ),
-                )
-              else
-                RemoteImage(
-                  url: service.heroImageUrl,
-                  fallbackIcon: Icons.cleaning_services_outlined,
-                  width: 156,
-                  height: 91,
-                  borderRadius: 20,
-                  iconSize: 36,
-                ),
+              ServiceImage(
+                service: service,
+                width: 156,
+                height: 91,
+                borderRadius: 20,
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(11, 9, 11, 0),
                 child: Text(

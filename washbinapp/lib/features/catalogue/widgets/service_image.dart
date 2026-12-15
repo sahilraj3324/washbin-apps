@@ -38,7 +38,12 @@ class ServiceImage extends StatelessWidget {
     if (photo != null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
-        child: Image.asset(photo, width: width, height: height, fit: BoxFit.cover),
+        child: Image.asset(
+          photo,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+        ),
       );
     }
     return RemoteImage(

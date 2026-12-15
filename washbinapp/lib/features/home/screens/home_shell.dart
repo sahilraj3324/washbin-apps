@@ -67,7 +67,10 @@ class _HomeShellState extends State<HomeShell> {
           index: _index,
           children: [
             HomeScreen(onBrowseServices: () => _select(_servicesTab)),
-            BookingsScreen(key: _bookingsKey),
+            BookingsScreen(
+              key: _bookingsKey,
+              onBrowseServices: () => _select(_servicesTab),
+            ),
             const ServiceListScreen(),
             const ProfileScreen(),
           ],

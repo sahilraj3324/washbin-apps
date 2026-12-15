@@ -5,7 +5,6 @@ import 'package:washbinpartner/core/session/session_scope.dart';
 import 'package:washbinpartner/core/theme/app_theme.dart';
 import 'package:washbinpartner/features/availability/data/partner_location_service.dart';
 import 'package:washbinpartner/features/availability/domain/partner_availability.dart';
-import 'package:washbinpartner/features/common/widgets/washbin_logo.dart';
 import 'package:washbinpartner/features/jobs/domain/job_offer.dart';
 import 'package:washbinpartner/features/jobs/domain/partner_dashboard.dart';
 import 'package:washbinpartner/features/partner/domain/partner.dart';
@@ -15,10 +14,16 @@ import 'package:washbinpartner/features/partner/domain/partner.dart';
 /// The switch is backed by `/availability/me` every time the screen opens, so
 /// an app restart restores the backend state rather than trusting local memory.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.onOpenJobs, this.onOpenProfile});
+  const HomeScreen({
+    super.key,
+    this.onOpenJobs,
+    this.onOpenProfile,
+    this.onOpenAlerts,
+  });
 
   final VoidCallback? onOpenJobs;
   final VoidCallback? onOpenProfile;
+  final VoidCallback? onOpenAlerts;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -283,15 +288,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
 
     return RefreshIndicator(
-      color: AppTheme.red,
+      color: AppTheme.accentInk,
       onRefresh: _refresh,
       child: ListView(
         padding: EdgeInsets.zero,
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
-          _PartnerHeader(partner: partner),
-          const SizedBox(height: 18),
-          _ApprovalCard(partner: partner),
+          _PartnerHeader(partner: partner, onOpenAlerts: widget.onOpenAlerts),
           const SizedBox(height: 16),
           _AvailabilityCard(
             availability: _availability,
@@ -300,14 +303,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             onGoOnline: () => _goOnline(partner),
             onGoOffline: _goOffline,
           ),
-          const SizedBox(height: 16),
-          _RadiusCard(
-            radiusKm: _radiusKm,
-            isUpdating: _isUpdatingRange,
-            onChanged: (value) => setState(() => _radiusKm = value),
-            onChangeEnd: _saveRadius,
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
           _TodaySummaryCard(
             dashboard: _dashboard,
             isLoading: _isLoadingDashboard,
@@ -315,12 +311,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             onRetry: _loadDashboard,
           ),
           const SizedBox(height: 16),
-          _EarningsCard(dashboard: _dashboard, isLoading: _isLoadingDashboard),
-          const SizedBox(height: 16),
           _QuickAccessCard(
             activeJob: _dashboard?.activeJob,
             onOpenJobs: widget.onOpenJobs,
             onOpenProfile: widget.onOpenProfile,
+          ),
+          const SizedBox(height: 16),
+          _EarningsCard(dashboard: _dashboard, isLoading: _isLoadingDashboard),
+          const SizedBox(height: 16),
+          _RadiusCard(
+            radiusKm: _radiusKm,
+            isUpdating: _isUpdatingRange,
+            onChanged: (value) => setState(() => _radiusKm = value),
+            onChangeEnd: _saveRadius,
           ),
           const SizedBox(height: 16),
           _RecentJobsCard(
@@ -330,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 16),
           const _RulesCard(),
-          const SizedBox(height: 28),
+          const SizedBox(height: 120),
         ],
       ),
     );
@@ -338,95 +341,88 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 }
 
 class _PartnerHeader extends StatelessWidget {
-  const _PartnerHeader({required this.partner});
+  const _PartnerHeader({required this.partner, required this.onOpenAlerts});
 
   final Partner partner;
+  final VoidCallback? onOpenAlerts;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 26),
-      decoration: const BoxDecoration(
-        color: AppTheme.red,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(8)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
       child: Row(
         children: [
-          const WashbinLogo(size: 50, showShadow: false),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  partner.businessName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  partner.ownerName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.78),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+          Container(
+            width: 52,
+            height: 52,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFE27F),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.home_repair_service_rounded,
+              color: AppTheme.ink,
+              size: 29,
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ApprovalCard extends StatelessWidget {
-  const _ApprovalCard({required this.partner});
-
-  final Partner partner;
-
-  @override
-  Widget build(BuildContext context) {
-    const accent = Color(0xFF1B8A4B);
-
-    return _Panel(
-      child: Row(
-        children: [
-          _IconBadge(icon: Icons.verified_rounded, color: accent),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  partner.stage.label,
+                  'Good day, ${partner.ownerGivenName}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: accent,
-                    fontSize: 16,
+                    color: AppTheme.ink,
+                    fontSize: 19,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 0,
+                    letterSpacing: -0.6,
                   ),
                 ),
-                const SizedBox(height: 4),
-                const Text(
-                  'You can go online after selecting at least one service and sharing your current location.',
-                  style: TextStyle(
+                Text(
+                  partner.businessName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
                     color: AppTheme.muted,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    height: 1.35,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
                   ),
+                ),
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.verified_rounded,
+                      size: 13,
+                      color: AppTheme.green,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      partner.stage.label,
+                      style: const TextStyle(
+                        color: AppTheme.green,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
                 ),
               ],
+            ),
+          ),
+          const SizedBox(width: 7),
+          IconButton(
+            tooltip: 'Alerts',
+            onPressed: onOpenAlerts,
+            icon: const Icon(Icons.notifications_none_rounded, size: 27),
+            color: AppTheme.ink,
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white,
+              side: const BorderSide(color: AppTheme.line),
+              minimumSize: const Size(48, 48),
             ),
           ),
         ],
@@ -454,71 +450,154 @@ class _AvailabilityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = availability?.state ?? PartnerAvailabilityState.offline;
     final isOnline = state != PartnerAvailabilityState.offline;
-    final accent = switch (state) {
-      PartnerAvailabilityState.offline => AppTheme.red,
-      PartnerAvailabilityState.available => const Color(0xFF1B8A4B),
-      PartnerAvailabilityState.busy => const Color(0xFF9B5A00),
+    final statusColor = switch (state) {
+      PartnerAvailabilityState.offline => AppTheme.muted,
+      PartnerAvailabilityState.available => AppTheme.green,
+      PartnerAvailabilityState.busy => AppTheme.accentInk,
     };
 
-    return _Panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              _IconBadge(
-                icon: isOnline
-                    ? Icons.wifi_tethering_rounded
-                    : Icons.wifi_off_rounded,
-                color: accent,
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFF9E9), Color(0xFFFFE59A)],
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: Stack(
+          children: [
+            const Positioned(
+              top: -58,
+              right: -55,
+              child: CircleAvatar(
+                radius: 120,
+                backgroundColor: Color(0x55FFD43B),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isLoading
-                          ? 'Checking availability...'
-                          : 'You are ${state.label}',
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(21, 20, 21, 21),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.72),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: Icon(
+                          isOnline
+                              ? Icons.wifi_tethering_rounded
+                              : Icons.wifi_off_rounded,
+                          color: AppTheme.ink,
+                          size: 22,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _statusText(state),
-                      style: const TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w600,
-                        height: 1.35,
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: statusColor,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              state.label.toUpperCase(),
+                              style: const TextStyle(
+                                color: AppTheme.ink,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.4,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    isLoading
+                        ? 'Checking availability...'
+                        : 'You are ${state.label}',
+                    style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                      height: 1.1,
+                      letterSpacing: -0.9,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _statusText(state),
+                    style: const TextStyle(
+                      color: Color(0xFF514A3D),
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      height: 1.35,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: isLoading || isBusy
+                          ? null
+                          : isOnline
+                          ? onGoOffline
+                          : onGoOnline,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTheme.ink,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      icon: isBusy
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Icon(
+                              isOnline
+                                  ? Icons.power_settings_new_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 20,
+                            ),
+                      label: Text(isOnline ? 'Go Offline' : 'Go Online'),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: isLoading || isBusy
-                ? null
-                : isOnline
-                ? onGoOffline
-                : onGoOnline,
-            icon: isBusy
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Icon(isOnline ? Icons.power_settings_new : Icons.play_arrow),
-            label: Text(isOnline ? 'Go Offline' : 'Go Online'),
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -599,7 +678,7 @@ class _TodaySummaryCard extends StatelessWidget {
             )
           else if (error != null && dashboard == null)
             _InlineError(message: error!, onRetry: onRetry)
-          else if (today == null || !dashboard!.hasAnyJobs)
+          else if (today == null)
             const _EmptyState(
               icon: Icons.work_history_outlined,
               title: 'No jobs yet',
@@ -693,7 +772,7 @@ class _EarningsCard extends StatelessWidget {
                 child: CircularProgressIndicator(),
               ),
             )
-          else if (earnings == null || !earnings.hasAny)
+          else if (earnings == null)
             const _EmptyState(
               icon: Icons.savings_outlined,
               title: 'No earnings yet',
@@ -751,34 +830,87 @@ class _QuickAccessCard extends StatelessWidget {
             'Quick access',
             style: TextStyle(
               color: AppTheme.ink,
-              fontSize: 16,
+              fontSize: 18,
               fontWeight: FontWeight.w900,
-              letterSpacing: 0,
+              letterSpacing: -0.4,
             ),
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
+          const SizedBox(height: 14),
+          Row(
             children: [
-              OutlinedButton.icon(
-                onPressed: onOpenJobs,
-                icon: const Icon(Icons.assignment_turned_in_rounded),
-                label: Text(activeJob == null ? 'Jobs' : 'Active Job'),
+              Expanded(
+                child: _ShortcutTile(
+                  icon: Icons.work_outline_rounded,
+                  label: activeJob == null ? 'Job offers' : 'Active job',
+                  highlighted: true,
+                  onTap: onOpenJobs,
+                ),
               ),
-              OutlinedButton.icon(
-                onPressed: onOpenJobs,
-                icon: const Icon(Icons.history_rounded),
-                label: const Text('History'),
+              const SizedBox(width: 9),
+              Expanded(
+                child: _ShortcutTile(
+                  icon: Icons.history_rounded,
+                  label: 'History',
+                  onTap: onOpenJobs,
+                ),
               ),
-              OutlinedButton.icon(
-                onPressed: onOpenProfile,
-                icon: const Icon(Icons.person_rounded),
-                label: const Text('Profile'),
+              const SizedBox(width: 9),
+              Expanded(
+                child: _ShortcutTile(
+                  icon: Icons.person_outline_rounded,
+                  label: 'Account',
+                  onTap: onOpenProfile,
+                ),
               ),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ShortcutTile extends StatelessWidget {
+  const _ShortcutTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.highlighted = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: highlighted ? const Color(0xFFFFE27F) : AppTheme.paleYellow,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: SizedBox(
+          height: 88,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 27, color: AppTheme.ink),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -919,12 +1051,11 @@ class _MetricTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 68),
-      padding: const EdgeInsets.all(12),
+      constraints: const BoxConstraints(minHeight: 76),
+      padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        color: AppTheme.canvas,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.line),
+        color: AppTheme.paleYellow,
+        borderRadius: BorderRadius.circular(17),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1182,12 +1313,19 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.line),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFEEEDE9)),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.ink.withValues(alpha: 0.045),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: child,
     );
@@ -1203,11 +1341,11 @@ class _IconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 40,
-      height: 40,
+      width: 42,
+      height: 42,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Icon(icon, color: color, size: 22),
     );

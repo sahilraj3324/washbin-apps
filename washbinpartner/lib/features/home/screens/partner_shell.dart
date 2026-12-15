@@ -70,7 +70,7 @@ class _PartnerShellState extends State<PartnerShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppTheme.canvas,
+      backgroundColor: Colors.white,
       body: SafeArea(
         // IndexedStack rather than a swap, so a tab keeps its scroll position
         // and any in-flight request when the partner moves away and back.
@@ -80,6 +80,7 @@ class _PartnerShellState extends State<PartnerShell> {
             HomeScreen(
               onOpenJobs: () => setState(() => _index = 1),
               onOpenProfile: () => setState(() => _index = 4),
+              onOpenAlerts: () => setState(() => _index = 3),
             ),
             const JobsScreen(),
             const BookingsScreen(),
@@ -162,7 +163,7 @@ class _FloatingDestination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = selected ? Colors.white : AppTheme.ink;
+    final foreground = AppTheme.ink;
 
     return Semantics(
       selected: selected,
@@ -177,7 +178,7 @@ class _FloatingDestination extends StatelessWidget {
             duration: const Duration(milliseconds: 180),
             curve: Curves.easeOut,
             decoration: BoxDecoration(
-              color: selected ? AppTheme.ink : Colors.transparent,
+              color: selected ? const Color(0xFFFFDF72) : Colors.transparent,
               borderRadius: BorderRadius.circular(28),
             ),
             child: Column(

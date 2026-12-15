@@ -393,6 +393,7 @@ void main() {
       await _tapAndSettle(tester, find.text('Profile'));
       expect(find.text('Verified partner'), findsOneWidget);
       expect(find.text('Rahul Sharma'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('rahul@example.com'), 180);
       expect(find.text('rahul@example.com'), findsOneWidget);
       expect(find.text('6 years'), findsOneWidget);
     });

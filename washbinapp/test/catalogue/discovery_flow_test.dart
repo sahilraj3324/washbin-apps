@@ -41,14 +41,14 @@ void main() {
     testWidgets('shows categories and popular services', (tester) async {
       await _signedIn(tester, FakeBackend());
 
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
       expect(find.text('Home Cleaning'), findsOneWidget);
       expect(find.text('Cooking'), findsOneWidget);
 
-      expect(find.text('Popular services'), findsOneWidget);
+      expect(find.text('Popular Services'), findsOneWidget);
       expect(find.text('Deep Cleaning'), findsOneWidget);
       expect(find.text('₹299'), findsOneWidget);
-      expect(find.text('30 mins'), findsOneWidget);
+      expect(find.text('View All'), findsOneWidget);
     });
 
     testWidgets('an empty catalogue reads as empty, not broken', (
@@ -70,7 +70,7 @@ void main() {
       await _signedIn(tester, backend);
 
       expect(find.text('Try again'), findsOneWidget);
-      expect(find.text('What do you need?'), findsNothing);
+      expect(find.text('Popular Services'), findsNothing);
 
       backend.catalogueFails = false;
       await tester.tap(find.text('Try again'));
@@ -92,7 +92,7 @@ void main() {
       ];
 
       await tester.fling(
-        find.text('What do you need?'),
+        find.text('Book a Service'),
         const Offset(0, 400),
         1000,
       );
@@ -101,10 +101,10 @@ void main() {
       expect(find.text('Plumbing'), findsOneWidget);
     });
 
-    testWidgets('the greeting uses the first name only', (tester) async {
+    testWidgets('the location header prompts for an address', (tester) async {
       await _signedIn(tester, FakeBackend());
 
-      expect(find.text('Hi, Rahul'), findsOneWidget);
+      expect(find.text('Add a delivery address'), findsOneWidget);
     });
   });
 
@@ -159,7 +159,7 @@ void main() {
 
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
     });
   });
 

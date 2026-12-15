@@ -61,6 +61,9 @@ Future<AppServices> _signedInLive(
 Future<void> _toSummaryLive(WidgetTester tester) async {
   // The active-booking card names the same service, so the card in the
   // catalogue list is the later of the two.
+  await tester.ensureVisible(find.text('Deep Cleaning').last);
+  await tester.drag(find.byType(CustomScrollView), const Offset(0, -160));
+  await _settle(tester);
   await tester.tap(find.text('Deep Cleaning').last);
   await _settle(tester);
   await tester.tap(find.text('Continue'));
@@ -195,7 +198,7 @@ void main() {
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
 
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
       expect(find.text('Confirm booking'), findsNothing);
     });
   });

@@ -21,7 +21,8 @@ class _HomeShellState extends State<HomeShell> {
   /// earlier would be missing from a list built before it existed.
   final _bookingsKey = GlobalKey<BookingsScreenState>();
 
-  static const _bookingsTab = 2;
+  static const _bookingsTab = 1;
+  static const _servicesTab = 2;
 
   void _select(int index) {
     setState(() => _index = index);
@@ -38,14 +39,14 @@ class _HomeShellState extends State<HomeShell> {
       label: 'Home',
     ),
     NavigationDestination(
-      icon: Icon(Icons.home_repair_service_outlined),
-      selectedIcon: Icon(Icons.home_repair_service_rounded),
-      label: 'Services',
+      icon: Icon(Icons.calendar_today_outlined),
+      selectedIcon: Icon(Icons.calendar_today_rounded),
+      label: 'Bookings',
     ),
     NavigationDestination(
-      icon: Icon(Icons.receipt_long_outlined),
-      selectedIcon: Icon(Icons.receipt_long_rounded),
-      label: 'Bookings',
+      icon: Icon(Icons.grid_view_outlined),
+      selectedIcon: Icon(Icons.grid_view_rounded),
+      label: 'Services',
     ),
     NavigationDestination(
       icon: Icon(Icons.person_outline_rounded),
@@ -58,16 +59,16 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppTheme.canvas,
+      backgroundColor: Colors.white,
       body: SafeArea(
         // IndexedStack rather than a swap, so a tab keeps its scroll position
         // and any in-flight request when the customer moves away and back.
         child: IndexedStack(
           index: _index,
           children: [
-            const HomeScreen(),
-            const ServiceListScreen(),
+            HomeScreen(onBrowseServices: () => _select(_servicesTab)),
             BookingsScreen(key: _bookingsKey),
+            const ServiceListScreen(),
             const ProfileScreen(),
           ],
         ),
@@ -146,7 +147,7 @@ class _FloatingDestination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = selected ? Colors.white : AppTheme.ink;
+    final foreground = AppTheme.ink;
 
     return Semantics(
       selected: selected,
@@ -161,7 +162,7 @@ class _FloatingDestination extends StatelessWidget {
             duration: const Duration(milliseconds: 180),
             curve: Curves.easeOut,
             decoration: BoxDecoration(
-              color: selected ? AppTheme.ink : Colors.transparent,
+              color: selected ? const Color(0xFFFFDF72) : Colors.transparent,
               borderRadius: BorderRadius.circular(28),
             ),
             child: Column(

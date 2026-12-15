@@ -66,6 +66,10 @@ flutter:
 
   assets:
     - assets/images/washbin_home_hero.png
+    - assets/images/washbin_home_banner.jpg
+    - assets/images/service_cleaning.jpg
+    - assets/images/service_car_wash.jpg
+    - assets/images/service_laundry.jpg
 
   fonts:
     - family: Manrope

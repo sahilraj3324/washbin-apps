@@ -266,7 +266,7 @@ void main() {
       expect(find.text('Partner arrived'), findsOneWidget);
       expect(find.text('View'), findsOneWidget);
       // It interrupts, it does not navigate.
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
 
       await tester.tap(find.text('View'));
       await _settle(tester);

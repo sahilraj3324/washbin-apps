@@ -44,7 +44,7 @@ void main() {
 
     expect(find.text('Trusted help for every home.'), findsOneWidget);
     expect(find.text('Continue'), findsNothing);
-    expect(find.text('What do you need?'), findsNothing);
+    expect(find.text('Book a Service'), findsNothing);
 
     await _passSplash(tester);
   });
@@ -58,7 +58,7 @@ void main() {
     expect(find.text('Log in or Sign up'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
     // The signed-in app is not merely hidden — it was never built.
-    expect(find.text('What do you need?'), findsNothing);
+    expect(find.text('Book a Service'), findsNothing);
   });
 
   testWidgets('a short number is rejected before any SMS is sent', (
@@ -111,8 +111,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(backend.signInCalls.last['name'], 'Rahul Sharma');
-    expect(find.text('Hi, Rahul'), findsOneWidget);
-    expect(find.text('What do you need?'), findsOneWidget);
+    expect(find.text('Add a delivery address'), findsOneWidget);
+    expect(find.text('Book a Service'), findsOneWidget);
   });
 
   testWidgets('an existing session skips the OTP flow entirely', (
@@ -129,7 +129,7 @@ void main() {
     );
     await _passSplash(tester);
 
-    expect(find.text('Hi, Rahul'), findsOneWidget);
+    expect(find.text('Add a delivery address'), findsOneWidget);
     expect(find.text('Continue'), findsNothing);
   });
 
@@ -153,7 +153,7 @@ void main() {
     expect(services.session.status, SessionStatus.unauthenticated);
 
     expect(find.text('Log in or Sign up'), findsOneWidget);
-    expect(find.text('What do you need?'), findsNothing);
+    expect(find.text('Book a Service'), findsNothing);
     expect(phoneAuth.signOutCount, 1);
   });
 
@@ -180,7 +180,7 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Hi, Rahul'), findsOneWidget);
+    expect(find.text('Add a delivery address'), findsOneWidget);
   });
 
   testWidgets('a rejected token returns to sign-in and says why', (
@@ -192,7 +192,7 @@ void main() {
     );
     await tester.pumpWidget(WashbinApp(services: services));
     await _passSplash(tester);
-    expect(find.text('Hi, Rahul'), findsOneWidget);
+    expect(find.text('Add a delivery address'), findsOneWidget);
 
     // What ApiClient does when a request that carried a token comes back 401.
     services.session.handleUnauthorized();
@@ -220,6 +220,6 @@ void main() {
 
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('What do you need?'), findsOneWidget);
+    expect(find.text('Book a Service'), findsOneWidget);
   });
 }

@@ -84,7 +84,7 @@ void main() {
       await _signedIn(tester, _withBooking(status: 'completed'));
 
       expect(find.text('View booking'), findsNothing);
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
     });
 
     testWidgets('a cancelled booking is never shown as active', (tester) async {
@@ -110,7 +110,7 @@ void main() {
       await _signedIn(tester, backend);
 
       expect(find.text('View booking'), findsNothing);
-      expect(find.text('What do you need?'), findsOneWidget);
+      expect(find.text('Book a Service'), findsOneWidget);
       expect(find.text('Home Cleaning'), findsOneWidget);
     });
   });

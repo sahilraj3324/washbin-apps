@@ -88,83 +88,77 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final customer = SessionScope.of(context).customer;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 32),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 120),
       children: [
+        const _ProfileHeader(),
+        const SizedBox(height: 22),
+        _IdentityCard(
+          name: customer?.name ?? 'Your account',
+          phone: customer == null ? null : formatForDisplay(customer.phone),
+          email: customer?.email,
+          profileImage: customer?.profileImage,
+        ),
+        const SizedBox(height: 28),
         const Text(
-          'Profile',
+          'Your account',
           style: TextStyle(
             color: AppTheme.ink,
-            fontSize: 27,
+            fontSize: 21,
             fontWeight: FontWeight.w900,
-            letterSpacing: -0.7,
+            letterSpacing: -0.6,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 13),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppTheme.line),
+            border: Border.all(color: const Color(0xFFEEEDE9)),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.ink.withValues(alpha: 0.045),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
           child: Column(
             children: [
-              const CircleAvatar(
-                radius: 40,
-                backgroundColor: AppTheme.softYellow,
-                child: Icon(
-                  Icons.person_rounded,
-                  color: AppTheme.accentInk,
-                  size: 38,
-                ),
+              _ProfileAction(
+                icon: Icons.notifications_none_rounded,
+                title: 'Notifications',
+                subtitle: 'Booking updates and service alerts',
+                onTap: () =>
+                    Navigator.of(context).push(AppRouter.notifications()),
               ),
-              const SizedBox(height: 14),
-              Text(
-                customer?.name ?? 'Your account',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppTheme.ink,
-                  fontSize: 21,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.3,
-                ),
+              const Divider(
+                height: 1,
+                indent: 70,
+                endIndent: 16,
+                color: Color(0xFFEEEDE9),
               ),
-              const SizedBox(height: 4),
-              Text(
-                customer == null ? '' : formatForDisplay(customer.phone),
-                style: const TextStyle(
-                  color: AppTheme.muted,
-                  fontWeight: FontWeight.w700,
-                ),
+              _ProfileAction(
+                icon: Icons.location_on_outlined,
+                title: 'Saved addresses',
+                subtitle: 'Manage your service locations',
+                onTap: () =>
+                    Navigator.of(context).push(AppRouter.addressBook()),
               ),
-              if (customer?.email != null) ...[
-                const SizedBox(height: 2),
-                Text(
-                  customer!.email!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppTheme.muted,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: _isSigningOut ? null : _signOut,
-          icon: const Icon(Icons.logout_rounded),
+          icon: const Icon(Icons.logout_rounded, size: 20),
           label: Text(_isSigningOut ? 'Signing out...' : 'Sign out'),
           style: OutlinedButton.styleFrom(
-            foregroundColor: Theme.of(context).colorScheme.error,
-            minimumSize: const Size.fromHeight(48),
-            side: const BorderSide(color: AppTheme.line),
+            foregroundColor: const Color(0xFFB42318),
+            backgroundColor: Colors.white,
+            minimumSize: const Size.fromHeight(52),
+            side: const BorderSide(color: Color(0xFFEEEDE9)),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(17),
             ),
             textStyle: const TextStyle(
               fontSize: 14,
@@ -172,31 +166,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 22),
-        const Text(
-          'Your account',
-          style: TextStyle(
-            color: AppTheme.ink,
-            fontSize: 16,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        const SizedBox(height: 10),
-        _ProfileAction(
-          icon: Icons.notifications_none_rounded,
-          title: 'Notifications',
-          subtitle: 'Booking updates and service alerts',
-          onTap: () => Navigator.of(context).push(AppRouter.notifications()),
-        ),
-        const SizedBox(height: 10),
-        _ProfileAction(
-          icon: Icons.location_on_outlined,
-          title: 'Saved addresses',
-          subtitle: 'Home, work, and anywhere else you book for',
-          onTap: () => Navigator.of(context).push(AppRouter.addressBook()),
-        ),
-        const SizedBox(height: 20),
         if (!AppConfig.isProduction) ...[
+          const SizedBox(height: 26),
+          const Text(
+            'Developer tools',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 12),
           _DeveloperCard(
             baseUrl: AppConfig.baseUrl,
             environment: AppConfig.environment.name,
@@ -209,6 +189,195 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ProfileHeader extends StatelessWidget {
+  const _ProfileHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'My profile',
+                style: TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 27,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.9,
+                ),
+              ),
+              SizedBox(height: 3),
+              Text(
+                'Manage your Washbin account',
+                style: TextStyle(
+                  color: AppTheme.muted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFE27F),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: const Icon(
+            Icons.person_outline_rounded,
+            color: AppTheme.ink,
+            size: 27,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _IdentityCard extends StatelessWidget {
+  const _IdentityCard({
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.profileImage,
+  });
+
+  final String name;
+  final String? phone;
+  final String? email;
+  final String? profileImage;
+
+  @override
+  Widget build(BuildContext context) {
+    final initial = name.trim().isEmpty
+        ? 'W'
+        : name.trim().substring(0, 1).toUpperCase();
+    final fallbackAvatar = Container(
+      width: 65,
+      height: 65,
+      decoration: const BoxDecoration(
+        color: AppTheme.ink,
+        shape: BoxShape.circle,
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        initial,
+        style: const TextStyle(
+          color: AppTheme.washbinYellow,
+          fontSize: 29,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(27),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 145),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFFFF8E5), Color(0xFFFFE8A1)],
+          ),
+        ),
+        child: Stack(
+          children: [
+            const Positioned(
+              right: -28,
+              top: -42,
+              child: CircleAvatar(
+                radius: 91,
+                backgroundColor: Color(0x66FFD43B),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+              child: Row(
+                children: [
+                  ClipOval(
+                    child: profileImage == null
+                        ? fallbackAvatar
+                        : Image.network(
+                            profileImage!,
+                            width: 65,
+                            height: 65,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                fallbackAvatar,
+                          ),
+                  ),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'WASHBIN MEMBER',
+                          style: TextStyle(
+                            color: AppTheme.accentInk,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.7,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: AppTheme.ink,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                            height: 1.12,
+                            letterSpacing: -0.6,
+                          ),
+                        ),
+                        if (phone != null) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            phone!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppTheme.ink,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                        if (email != null) ...[
+                          const SizedBox(height: 3),
+                          Text(
+                            email!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppTheme.muted,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -229,29 +398,24 @@ class _ProfileAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppTheme.line),
-          ),
+        borderRadius: BorderRadius.circular(21),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
           child: Row(
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 43,
+                height: 43,
                 decoration: BoxDecoration(
-                  color: AppTheme.softYellow,
-                  borderRadius: BorderRadius.circular(13),
+                  color: AppTheme.paleYellow,
+                  borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, color: AppTheme.ink, size: 21),
+                child: Icon(icon, color: AppTheme.ink, size: 23),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,7 +443,7 @@ class _ProfileAction extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+              const Icon(Icons.chevron_right_rounded, color: AppTheme.ink),
             ],
           ),
         ),

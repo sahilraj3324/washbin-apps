@@ -600,6 +600,95 @@ void main() {
     expect(find.text('Accept'), findsOneWidget);
   });
 
+  testWidgets('bookings shows assigned services and their details', (
+    tester,
+  ) async {
+    final backend = _known('verified');
+    final offer = backend.addJobOffer();
+    final booking = offer['bookingId'] as Map<String, dynamic>;
+    booking['status'] = 'completed';
+    booking['completedAt'] = DateTime.now().toUtc().toIso8601String();
+
+    await tester.pumpWidget(
+      WashbinPartnerApp(
+        services: _services(
+          backend,
+          FakePhoneAuthService(storedIdToken: 'stored-id-token'),
+        ),
+      ),
+    );
+    await _passSplash(tester);
+
+    await tester.tap(find.text('Bookings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Recent bookings'), findsOneWidget);
+    expect(find.text('Home Assistance'), findsOneWidget);
+    expect(find.text('Priya Mehta'), findsOneWidget);
+
+    await tester.tap(find.text('Home Assistance'));
+    await tester.pumpAndSettle();
+    expect(find.text('Booking details'), findsOneWidget);
+    expect(find.text('SWZ-G-AS-1'), findsOneWidget);
+  });
+
+  testWidgets('jobs bookings and alerts fit a phone viewport', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final backend = _known('verified')
+      ..isOnline = true
+      ..isAvailable = true
+      ..addJobOffer();
+    backend.addNotification(bookingId: 'booking-as-1');
+
+    await tester.pumpWidget(
+      WashbinPartnerApp(
+        services: _services(
+          backend,
+          FakePhoneAuthService(storedIdToken: 'stored-id-token'),
+        ),
+      ),
+    );
+    await _passSplash(tester);
+
+    await tester.tap(find.text('Jobs').last);
+    await tester.pumpAndSettle();
+    expect(find.text('New Job Request'), findsOneWidget);
+
+    await tester.tap(find.text('Bookings').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Recent bookings'), findsOneWidget);
+
+    await tester.tap(find.text('Alerts').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+  });
+
+  testWidgets('opening Jobs refreshes offers received after startup', (
+    tester,
+  ) async {
+    final backend = _known('verified')
+      ..isOnline = true
+      ..isAvailable = true;
+
+    await tester.pumpWidget(
+      WashbinPartnerApp(
+        services: _services(
+          backend,
+          FakePhoneAuthService(storedIdToken: 'stored-id-token'),
+        ),
+      ),
+    );
+    await _passSplash(tester);
+    backend.addJobOffer();
+
+    await tester.tap(find.text('Jobs').last);
+    await tester.pumpAndSettle();
+    expect(find.text('New Job Request'), findsOneWidget);
+  });
+
   testWidgets('a rejected partner gets the reason and a way to fix it', (
     tester,
   ) async {

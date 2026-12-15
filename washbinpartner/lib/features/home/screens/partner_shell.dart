@@ -18,13 +18,21 @@ class PartnerShell extends StatefulWidget {
 
 class _PartnerShellState extends State<PartnerShell> {
   int _index = 0;
+  final _jobsKey = GlobalKey<JobsScreenState>();
+  final _bookingsKey = GlobalKey<BookingsScreenState>();
+
+  void _select(int index) {
+    setState(() => _index = index);
+    if (index == 1) _jobsKey.currentState?.refresh();
+    if (index == 2) _bookingsKey.currentState?.refresh();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     AppServicesScope.of(context).push.onOpenJob = (_) {
       if (mounted) {
-        setState(() => _index = 1);
+        _select(1);
       }
     };
     AppServicesScope.of(context).push.onForeground = (payload) {
@@ -78,13 +86,13 @@ class _PartnerShellState extends State<PartnerShell> {
           index: _index,
           children: [
             HomeScreen(
-              onOpenJobs: () => setState(() => _index = 1),
-              onOpenProfile: () => setState(() => _index = 4),
-              onOpenAlerts: () => setState(() => _index = 3),
+              onOpenJobs: () => _select(1),
+              onOpenProfile: () => _select(4),
+              onOpenAlerts: () => _select(3),
             ),
-            const JobsScreen(),
-            const BookingsScreen(),
-            NotificationsScreen(onOpenJob: () => setState(() => _index = 1)),
+            JobsScreen(key: _jobsKey),
+            BookingsScreen(key: _bookingsKey, onOpenJobs: () => _select(1)),
+            NotificationsScreen(onOpenJob: () => _select(1)),
             const ProfileScreen(),
           ],
         ),
@@ -107,7 +115,7 @@ class _PartnerShellState extends State<PartnerShell> {
             borderRadius: BorderRadius.circular(34),
             child: _FloatingNavigation(
               selectedIndex: _index,
-              onSelected: (index) => setState(() => _index = index),
+              onSelected: _select,
               destinations: _tabs,
             ),
           ),

@@ -12,10 +12,10 @@ class JobsScreen extends StatefulWidget {
   const JobsScreen({super.key});
 
   @override
-  State<JobsScreen> createState() => _JobsScreenState();
+  State<JobsScreen> createState() => JobsScreenState();
 }
 
-class _JobsScreenState extends State<JobsScreen> {
+class JobsScreenState extends State<JobsScreen> {
   static const _historyPageSize = 30;
 
   final _offers = <JobOffer>[];
@@ -55,6 +55,9 @@ class _JobsScreenState extends State<JobsScreen> {
     _otpController.dispose();
     super.dispose();
   }
+
+  /// Refreshes offers or history when the partner returns to the Jobs tab.
+  Future<void> refresh() => _loadJobs(showLoading: false);
 
   Future<void> _loadJobs({bool showLoading = true, bool silent = false}) async {
     if (_tab == 1) {
@@ -387,10 +390,10 @@ class _JobsScreenState extends State<JobsScreen> {
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
-      color: AppTheme.red,
+      color: AppTheme.accentInk,
       onRefresh: _loadJobs,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 120),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           const _Header(),
@@ -444,7 +447,7 @@ class _JobsScreenState extends State<JobsScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder: (context) => _JobDetailsSheet(booking: booking),
     );
@@ -461,14 +464,45 @@ class _JobTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<int>(
-      segments: const [
-        ButtonSegment(value: 0, label: Text('Active')),
-        ButtonSegment(value: 1, label: Text('Completed')),
-        ButtonSegment(value: 2, label: Text('Cancelled')),
+    const labels = ['Active', 'Completed', 'Cancelled'];
+    return Row(
+      children: [
+        for (var index = 0; index < labels.length; index++) ...[
+          if (index > 0) const SizedBox(width: 8),
+          Expanded(
+            child: Material(
+              color: selected == index ? const Color(0xFFFFDF72) : Colors.white,
+              borderRadius: BorderRadius.circular(22),
+              child: InkWell(
+                onTap: () => onSelected(index),
+                borderRadius: BorderRadius.circular(22),
+                child: Container(
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: selected == index
+                          ? const Color(0xFFFFDF72)
+                          : AppTheme.line,
+                    ),
+                  ),
+                  child: Text(
+                    labels[index],
+                    style: TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 11.5,
+                      fontWeight: selected == index
+                          ? FontWeight.w900
+                          : FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
-      selected: {selected},
-      onSelectionChanged: (selection) => onSelected(selection.single),
     );
   }
 }
@@ -480,8 +514,6 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        _IconBadge(icon: Icons.work_rounded, color: AppTheme.red),
-        SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,24 +522,47 @@ class _Header extends StatelessWidget {
                 'Jobs',
                 style: TextStyle(
                   color: AppTheme.ink,
-                  fontSize: 24,
+                  fontSize: 27,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 0,
+                  letterSpacing: -0.9,
                 ),
               ),
-              SizedBox(height: 4),
+              SizedBox(height: 3),
               Text(
                 'Incoming requests and active service work.',
                 style: TextStyle(
                   color: AppTheme.muted,
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
         ),
+        SizedBox(width: 10),
+        _HeaderIcon(),
       ],
+    );
+  }
+}
+
+class _HeaderIcon extends StatelessWidget {
+  const _HeaderIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFE27F),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Icon(
+        Icons.work_outline_rounded,
+        color: AppTheme.ink,
+        size: 26,
+      ),
     );
   }
 }
@@ -531,6 +586,7 @@ class _OfferCard extends StatelessWidget {
     final price = booking.price;
 
     return _Panel(
+      highlighted: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -910,7 +966,7 @@ class _HistoryCard extends StatelessWidget {
     final isCancelled = booking.status == JobBookingStatus.cancelled;
 
     return InkWell(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(22),
       onTap: onTap,
       child: _Panel(
         child: Column(
@@ -1164,18 +1220,28 @@ class _DetailRow extends StatelessWidget {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.child});
+  const _Panel({required this.child, this.highlighted = false});
 
   final Widget child;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.line),
+        color: highlighted ? AppTheme.paleYellow : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: highlighted ? AppTheme.softYellow : const Color(0xFFEEEDE9),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.ink.withValues(alpha: 0.045),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: child,
     );
@@ -1195,7 +1261,7 @@ class _IconBadge extends StatelessWidget {
       height: 42,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Icon(icon, color: color, size: 22),
     );

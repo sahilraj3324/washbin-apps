@@ -129,37 +129,85 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final unread = _notifications.where((row) => !row.isRead).length;
 
     return RefreshIndicator(
-      color: AppTheme.red,
+      color: AppTheme.accentInk,
       onRefresh: _load,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 120),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           Row(
             children: [
-              const _IconBadge(
-                icon: Icons.notifications_rounded,
-                color: AppTheme.red,
-              ),
-              const SizedBox(width: 12),
               const Expanded(
-                child: Text(
-                  'Notifications',
-                  style: TextStyle(
-                    color: AppTheme.ink,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Notifications',
+                      style: TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 27,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.9,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Job offers and booking updates',
+                      style: TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              if (unread > 0)
+              const SizedBox(width: 10),
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE27F),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(
+                  Icons.notifications_none_rounded,
+                  color: AppTheme.ink,
+                  size: 27,
+                ),
+              ),
+            ],
+          ),
+          if (unread > 0) ...[
+            const SizedBox(height: 19),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTheme.paleYellow,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                  child: Text(
+                    '$unread unread',
+                    style: const TextStyle(
+                      color: AppTheme.accentInk,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+                const Spacer(),
                 TextButton(
                   onPressed: _isMarkingAll ? null : _markAllRead,
                   child: Text(_isMarkingAll ? 'Marking...' : 'Mark all read'),
                 ),
-            ],
-          ),
+              ],
+            ),
+          ],
           const SizedBox(height: 16),
           if (_isLoading && _notifications.isEmpty)
             const _Panel(
@@ -208,64 +256,96 @@ class _NotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: onTap,
-      child: _Panel(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _IconBadge(icon: notification.type.icon, color: AppTheme.red),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    notification.title,
-                    style: TextStyle(
-                      color: AppTheme.ink,
-                      fontSize: 15,
-                      fontWeight: notification.isRead
-                          ? FontWeight.w700
-                          : FontWeight.w900,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    notification.body,
-                    style: const TextStyle(
-                      color: AppTheme.muted,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      height: 1.35,
-                    ),
-                  ),
-                  if (notification.age.isNotEmpty) ...[
-                    const SizedBox(height: 6),
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: notification.isRead ? Colors.white : AppTheme.paleYellow,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: notification.isRead
+                  ? const Color(0xFFEEEDE9)
+                  : AppTheme.softYellow,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.ink.withValues(alpha: 0.045),
+                blurRadius: 18,
+                offset: const Offset(0, 7),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _IconBadge(
+                icon: notification.type.icon,
+                color: AppTheme.accentInk,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      notification.age,
-                      style: const TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
+                      notification.title,
+                      style: TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 15,
+                        fontWeight: notification.isRead
+                            ? FontWeight.w700
+                            : FontWeight.w900,
+                        letterSpacing: 0,
                       ),
                     ),
+                    const SizedBox(height: 4),
+                    Text(
+                      notification.body,
+                      style: const TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                    if (notification.age.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        notification.age,
+                        style: const TextStyle(
+                          color: AppTheme.muted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
-              ),
-            ),
-            if (!notification.isRead)
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: AppTheme.red,
-                  shape: BoxShape.circle,
                 ),
               ),
-          ],
+              if (!notification.isRead)
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: AppTheme.washbinYellow,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              if (notification.opensJob) ...[
+                const SizedBox(width: 5),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 19,
+                  color: AppTheme.ink,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -322,8 +402,15 @@ class _Panel extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.line),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0xFFEEEDE9)),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.ink.withValues(alpha: 0.045),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: child,
     );
@@ -343,7 +430,7 @@ class _IconBadge extends StatelessWidget {
       height: 42,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Icon(icon, color: color, size: 22),
     );

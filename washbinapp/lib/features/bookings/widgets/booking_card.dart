@@ -38,15 +38,22 @@ class BookingCard extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(22),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppTheme.line),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: const Color(0xFFEEEDE9)),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.ink.withValues(alpha: 0.055),
+                blurRadius: 18,
+                offset: const Offset(0, 7),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,10 +61,24 @@ class BookingCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Container(
+                    width: 39,
+                    height: 39,
+                    decoration: BoxDecoration(
+                      color: AppTheme.paleYellow,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.home_repair_service_outlined,
+                      color: AppTheme.ink,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       serviceName,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: AppTheme.ink,
@@ -108,7 +129,9 @@ class BookingCard extends StatelessWidget {
                   maxLines: 2,
                 ),
               ],
-              const SizedBox(height: 14),
+              const SizedBox(height: 15),
+              const Divider(height: 1, color: Color(0xFFEEEDE9)),
+              const SizedBox(height: 13),
               Row(
                 children: [
                   if (price != null)
@@ -160,6 +183,20 @@ class BookingCard extends StatelessWidget {
                         textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                       child: const Text('Cancel'),
+                    ),
+                  if (!isBusy && onCancel == null && onTap != null)
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFDF72),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.arrow_forward_rounded,
+                        color: AppTheme.ink,
+                        size: 20,
+                      ),
                     ),
                 ],
               ),

@@ -18,7 +18,9 @@ import 'package:washbinapp/features/catalogue/domain/service.dart';
 /// The server is the whole history — nothing is kept locally — so the lists
 /// here are whatever `GET /bookings` last returned, grouped for reading.
 class BookingsScreen extends StatefulWidget {
-  const BookingsScreen({super.key});
+  const BookingsScreen({super.key, this.onBrowseServices});
+
+  final VoidCallback? onBrowseServices;
 
   @override
   State<BookingsScreen> createState() => BookingsScreenState();
@@ -183,19 +185,27 @@ class BookingsScreenState extends State<BookingsScreen>
             if (view != null && !view.isEmpty) _Tabs(tabs: _tabs, view: view),
             Expanded(
               child: RefreshIndicator(
-                color: AppTheme.red,
+                color: AppTheme.accentInk,
                 onRefresh: controller.refresh,
                 child: AsyncView<BookingsView>(
                   state: controller.state,
                   onRetry: controller.load,
                   loadingLabel: 'Loading your bookings',
                   isEmpty: (view) => view.isEmpty,
-                  empty: const AppEmptyView(
+                  empty: AppEmptyView(
                     title: 'No bookings yet',
                     message:
-                        'Pick a service from Home and your bookings will show '
-                        'up here.',
-                    icon: Icons.receipt_long_rounded,
+                        'Your upcoming and past services will appear here.',
+                    icon: Icons.calendar_month_outlined,
+                    action: widget.onBrowseServices == null
+                        ? null
+                        : SizedBox(
+                            width: 190,
+                            child: FilledButton(
+                              onPressed: widget.onBrowseServices,
+                              child: const Text('Explore services'),
+                            ),
+                          ),
                   ),
                   builder: (context, view) => TabBarView(
                     controller: _tabs,
@@ -228,30 +238,46 @@ class _BookingsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
-      decoration: const BoxDecoration(
-        color: AppTheme.washbinYellow,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-      ),
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      color: Colors.white,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 15),
+      child: Row(
         children: [
-          Text(
-            'Your bookings',
-            style: TextStyle(
-              color: AppTheme.ink,
-              fontSize: 27,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -0.7,
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Your bookings',
+                  style: TextStyle(
+                    color: AppTheme.ink,
+                    fontSize: 27,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.9,
+                  ),
+                ),
+                SizedBox(height: 3),
+                Text(
+                  'Manage every visit in one place',
+                  style: TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
-          SizedBox(height: 5),
-          Text(
-            'Everything scheduled, active, and completed.',
-            style: TextStyle(
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE27F),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(
+              Icons.calendar_month_outlined,
               color: AppTheme.ink,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+              size: 26,
             ),
           ),
         ],
@@ -269,9 +295,9 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppTheme.canvas,
+      color: Colors.white,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
         child: TabBar(
           controller: tabs,
           isScrollable: true,
@@ -280,11 +306,11 @@ class _Tabs extends StatelessWidget {
           labelColor: AppTheme.ink,
           unselectedLabelColor: AppTheme.muted,
           indicator: BoxDecoration(
-            color: AppTheme.softYellow,
-            borderRadius: BorderRadius.circular(12),
+            color: const Color(0xFFFFDF72),
+            borderRadius: BorderRadius.circular(22),
           ),
           indicatorSize: TabBarIndicatorSize.tab,
-          labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+          labelPadding: const EdgeInsets.symmetric(horizontal: 15),
           labelStyle: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w900,
@@ -297,7 +323,7 @@ class _Tabs extends StatelessWidget {
           tabs: [
             for (final bucket in BookingBucket.values)
               Tab(
-                height: 40,
+                height: 42,
                 // The count is worth showing: it is how a customer sees at a
                 // glance that the tab they want is not the one they are on.
                 text: view.countIn(bucket) == 0
@@ -336,12 +362,12 @@ class _BucketList extends StatelessWidget {
     // Each tab refreshes the one list behind all four, so the gesture works
     // wherever the customer happens to be.
     return RefreshIndicator(
-      color: AppTheme.red,
+      color: AppTheme.accentInk,
       onRefresh: onRefresh,
       child: bookings.isEmpty
           ? _ScrollableEmpty(title: empty.title, message: empty.message)
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 120),
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: bookings.length,
               separatorBuilder: (_, _) => const SizedBox(height: 12),

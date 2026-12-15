@@ -232,6 +232,30 @@ void main() {
   });
 
   group('services tab', () {
+    testWidgets('search filters the visible services', (tester) async {
+      await _signedIn(tester, FakeBackend());
+      await tester.tap(find.text('Services'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'cook');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home Cook'), findsOneWidget);
+      expect(find.text('Deep Cleaning'), findsNothing);
+    });
+
+    testWidgets('category chips filter the visible services', (tester) async {
+      await _signedIn(tester, FakeBackend());
+      await tester.tap(find.text('Services'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Cooking'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home Cook'), findsOneWidget);
+      expect(find.text('Deep Cleaning'), findsNothing);
+    });
+
     testWidgets('lists every active service across categories', (tester) async {
       await _signedIn(tester, FakeBackend());
 
